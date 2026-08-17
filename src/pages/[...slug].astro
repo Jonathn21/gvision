@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { subservices } from "../data/subservices";
+
+export function getStaticPaths() {
+  return subservices.map((s) => ({
+    params: { slug: s.slug },
+    props: { service: s },
+  }));
+}
+
+const { service } = Astro.props;
+---
+<Layout title={`${service.title} | GVISION`} description={service.lead}>
+  <Header />
+  <main>
+    <ServiceHero
+      title={service.title}
+      lead={service.lead}
+      eyebrow={service.eyebrow}
+      parent={service.parent}
+    />
+
+    <section class="section">
+      <div class="container sub__grid">
+        <div class="sub__intro reveal">
+          <span class="eyebrow">/ En quelques mots /</span>
+          <h2 class="section-title">{service.title}, <span class="accent">avec GVISION</span></h2>
+          {service.intro.map((p) => <p class="sub__p">{p}</p>)}
+          <a href="/contacts/" class="btn btn--primary">Planifier un appel →</a>
+        </div>
+        <ul class="sub__benefits reveal">
+          {
+            service.benefits.map((b) => (
+              <li class="benefit">
+                <span class="benefit__ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+                <div>
+                  <strong class="benefit__title">{b.title}</strong>
+                  <span class="benefit__text">{b.text}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .sub__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .sub__p { color: var(--color-text); margin-bottom: 16px; max-width: 520px; }
+  .sub__intro .btn { margin-top: 12px; }
+  .sub__benefits { display: flex; flex-direction: column; gap: 14px; }
+  .benefit {
+    display: flex; gap: 16px; background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .benefit:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .benefit__ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--color-primary), #a4abef); color: #fff; flex: 0 0 auto; }
+  .benefit__ic svg { width: 20px; height: 20px; }
+  .benefit__title { display: block; color: var(--color-accent); margin-bottom: 2px; }
+  .benefit__text { font-size: 0.93rem; color: var(--color-muted); }
+  @media (max-width: 900px) { .sub__grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>

@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceFeatures from "../components/service/ServiceFeatures.astro";
+import ServicePillars from "../components/service/ServicePillars.astro";
+import ServiceSteps from "../components/service/ServiceSteps.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const solutions = [
+  { title: "Endpoint Protection (XDR / MDR)", text: "Une protection continue de vos postes et serveurs, avec une surveillance 24/7 par nos experts pour bloquer les menaces en temps réel.", href: "/endpoint-protection-xdr-mdr/", img: "/wp-content/uploads/2025/05/protection.png" },
+  { title: "Network Detection and Response (NDR)", text: "Surveillez et analysez l'activité réseau pour détecter les comportements anormaux et neutraliser les attaques avant qu'elles ne compromettent votre infrastructure.", href: "/network-detection-and-response-ndr/", img: "/wp-content/uploads/2025/05/network.png" },
+  { title: "Firewall, VPN & ZTNA", text: "Sécurisez vos accès avec des firewalls nouvelle génération, des VPN professionnels et du Zero Trust Network Access (ZTNA).", href: "/firewall-vpn-ztna/", img: "/wp-content/uploads/2025/05/firewall-security.png" },
+  { title: "Authentification Multifacteur (MFA)", text: "Renforcez l'accès à vos applications critiques grâce à la MFA, un bouclier simple et efficace contre le piratage et le vol d'identité.", href: "/authentification-multifacteur-mfa/", img: "/wp-content/uploads/2025/05/Microsoft_Authenticator_iOS_icon.webp" },
+  { title: "Protection des Identités & Accès", text: "Gérez les droits d'accès de vos utilisateurs de manière sécurisée et centralisée pour prévenir les abus et les fuites d'information.", href: "/cybersecurite/", img: "/wp-content/uploads/2025/05/Entra-ID.png" },
+  { title: "Backup & Disaster Recovery", text: "Protégez vos données contre les pertes et les ransomwares grâce à des sauvegardes automatiques et un plan de reprise rapide après incident.", href: "/backup-cloud-local/", img: "/wp-content/uploads/2025/05/disaster-recovery.png" },
+  { title: "Formation & Sensibilisation", text: "Éduquez vos collaborateurs face aux risques numériques pour réduire l'erreur humaine, première cause des incidents de cybersécurité.", href: "/formations", img: "/wp-content/uploads/2025/05/training.png" },
+];
+
+const governance = [
+  { title: "Conformité NIS2, GDPR", text: "Nous vous guidons dans la mise en conformité avec les nouvelles obligations européennes pour renforcer la résilience et la confiance de votre organisation.", href: "/cybersecurite/", img: "/wp-content/uploads/2025/05/compliant.png" },
+  { title: "Audit Sécurité", text: "Évaluez vos vulnérabilités avec un audit complet : analyse technique, recommandations prioritaires et feuille de route d'amélioration.", href: "/cybersecurite/", img: "/wp-content/uploads/2025/05/consulting.png" },
+  { title: "Audit Licences", text: "Optimisez la gestion de vos licences logicielles et limitez vos risques légaux grâce à un audit précis : conformité, efficacité et économies.", href: "/cybersecurite/", img: "/wp-content/uploads/2025/05/software-audit.png" },
+];
+
+const pillars = [
+  { title: "Expertise IT", text: "Solutions IT complètes, personnels expérimentés, qualifiés et certifiés.", img: "/wp-content/uploads/2025/05/Expert-IT.png" },
+  { title: "Service Personnalisé", text: "Approche sur mesure, adaptée à chaque client et chaque projet.", img: "/wp-content/uploads/2025/05/management.png" },
+  { title: "Réactivité Assurée", text: "Interventions rapides, support efficace et suivi régulier.", img: "/wp-content/uploads/2025/05/responsive.png" },
+  { title: "Partenaire de Confiance", text: "Accompagnement durable pour votre croissance et votre sécurité numérique.", img: "/wp-content/uploads/2025/05/trustworthiness.png" },
+];
+
+const steps = [
+  { title: "Analyse et audit", text: "Diagnostic complet de votre exposition aux risques et de vos vulnérabilités." },
+  { title: "Conception", text: "Conception d'une stratégie de sécurité sur mesure adaptée à vos enjeux." },
+  { title: "Déploiement", text: "Mise en œuvre technique des protections, progressive et sans interruption." },
+  { title: "Formation", text: "Sensibilisation de vos équipes aux bonnes pratiques et aux cybermenaces." },
+  { title: "Support continu", text: "Surveillance 24/7 (SOC), maintenance et réponse rapide aux incidents." },
+];
+
+const faq = [
+  { q: "Pourquoi la cybersécurité est-elle indispensable, même pour une PME ?", a: "Les cyberattaques ciblent toutes les tailles d'entreprise. Un incident peut entraîner des pertes financières, une atteinte à la réputation ou une mise en cause juridique. La cybersécurité protège vos données, votre activité et la confiance de vos clients." },
+  { q: "Que comprend une stratégie de cybersécurité complète ?", a: "Une stratégie efficace combine la protection des équipements (endpoints), des accès (authentification forte), des réseaux (firewall, VPN/ZTNA), la sauvegarde des données critiques (backup & disaster recovery) et la sensibilisation des utilisateurs, le tout supervisé en continu." },
+  { q: "Quelle est la différence entre XDR, MDR et un antivirus classique ?", a: "Contrairement à un simple antivirus, les solutions XDR (Extended Detection and Response) et MDR (Managed Detection and Response) offrent une détection avancée, une réponse automatisée et une surveillance humaine en temps réel pour bloquer les attaques les plus évoluées." },
+  { q: "Comment GVISION m'aide à être conforme à NIS2 et GDPR ?", a: "GVISION réalise des audits de sécurité, définit vos politiques internes, vous accompagne dans la mise en œuvre technique des mesures nécessaires et vous aide à documenter votre conformité pour répondre aux autorités de régulation." },
+  { q: "Que se passe-t-il en cas d'incident de sécurité ?", a: "GVISION déclenche immédiatement ses procédures d'intervention : identification de la menace, confinement, restauration rapide des systèmes via vos backups sécurisés, et analyse post-incident pour renforcer votre protection." },
+];
+---
+<Layout title="Cybersécurité pour PME à Bruxelles | GVISION" description="Protégez votre organisation contre les cybermenaces avec GVISION : XDR/MDR, NDR, firewall, MFA, backup, conformité NIS2/GDPR et audits de sécurité pour les PME à Bruxelles.">
+  <Header />
+  <main>
+    <ServiceHero title="Cybersécurité" crumb="Cybersécurité" eyebrow="" lead="" ctaText="" />
+
+    <!-- Intro : titre + paragraphe -->
+    <section class="section cs-lead">
+      <div class="container cs-lead__inner reveal">
+        <h2 class="cs-lead__title">
+          Protégez votre organisation<br />
+          <span class="accent">contre les cybermenaces</span>
+        </h2>
+        <div class="cs-lead__text">
+          <p>La cybersécurité est aujourd'hui un enjeu stratégique : <strong>60 % des PME</strong> victimes de cyberattaques ferment dans les six mois suivant l'incident, et les obligations légales (<strong>NIS2, GDPR</strong>) deviennent de plus en plus strictes.</p>
+          <p>Chez GVISION, nous vous aidons à protéger l'ensemble de vos actifs numériques et à respecter vos obligations réglementaires, avec une approche globale et une surveillance continue.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFeatures
+      eyebrow="Nos solutions"
+      title={'Sécurisez votre entreprise à <span class="accent">360°</span>'}
+      paragraphs={[
+        "Menaces sophistiquées, exigences réglementaires (NIS2, GDPR), multiplication des accès distants avec le télétravail : le risque est devenu global. Avec GVISION, protégez l'ensemble de vos actifs numériques.",
+      ]}
+      ctaText="Planifier un appel"
+      items={solutions}
+    />
+
+    <ServiceFeatures
+      eyebrow="Gouvernance & Conformité"
+      title={'Gouvernance & <span class="accent">Conformité</span>'}
+      paragraphs={[
+        "Assurez votre conformité aux réglementations comme NIS2 et GDPR grâce à des stratégies de gouvernance claires, des processus de sécurité documentés et un accompagnement personnalisé.",
+      ]}
+      soft={false}
+      items={governance}
+    />
+
+    <ServicePillars
+      eyebrow="Pourquoi GVISION"
+      title={'Pourquoi choisir <span class="accent">GVISION&nbsp;?</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'Méthode de <span class="accent">déploiement</span>'}
+      steps={steps}
+    />
+
+    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .cs-lead { padding-block: clamp(48px, 7vw, 90px); }
+  .cs-lead__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .cs-lead__title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .cs-lead__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-primary); }
+  .cs-lead__text { max-width: 720px; margin-inline: auto; }
+  .cs-lead__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .cs-lead__text strong { color: var(--color-accent); }
+</style>

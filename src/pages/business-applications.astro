@@ -1,0 +1,120 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceFeatures from "../components/service/ServiceFeatures.astro";
+import ServicePillars from "../components/service/ServicePillars.astro";
+import ServiceSteps from "../components/service/ServiceSteps.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const solutions = [
+  { title: "Odoo — La suite complète open source", text: "Une suite d'applications open source qui centralise vos processus métiers : CRM, ventes, facturation, projets, inventaire et RH, pour accompagner votre croissance.", href: "/odoo/", img: "/wp-content/uploads/2025/05/Odoo_Official_Logo.png" },
+  { title: "Restobar — Caisse certifiée SPF Finances", text: "Application de caisse sur mesure pour l'HORECA, compatible avec toutes les boîtes noires belges et certifiée SPF Finances. GVISION en est distributeur officiel à Bruxelles.", href: "/restobar/" },
+  { title: "Akead ERP — Solution pour grossistes", text: "Éditeur spécialisé ERP/POS pour grossistes : gérez efficacement ventes, stocks, achats et logistique. GVISION vous conseille et réalise l'intégration sur mesure.", href: "/business-applications/", img: "/wp-content/uploads/2025/05/Akead.png" },
+  { title: "Microsoft Dynamics 365 & Power Platform", text: "Dynamics 365 intègre CRM, ERP, service client et finance dans un environnement connecté et intelligent. Power Platform automatise vos processus et vos applications.", href: "/business-applications/", img: "/wp-content/uploads/2025/05/Microsoft-Logo-1.png" },
+];
+
+const pillars = [
+  { title: "Expertise IT", text: "Solutions IT complètes, personnels expérimentés, qualifiés et certifiés.", img: "/wp-content/uploads/2025/05/Expert-IT.png" },
+  { title: "Service Personnalisé", text: "Approche sur mesure, adaptée à chaque client et chaque projet.", img: "/wp-content/uploads/2025/05/management.png" },
+  { title: "Réactivité Assurée", text: "Interventions rapides, support efficace et suivi régulier.", img: "/wp-content/uploads/2025/05/responsive.png" },
+  { title: "Partenaire de Confiance", text: "Accompagnement durable pour votre croissance et votre sécurité numérique.", img: "/wp-content/uploads/2025/05/trustworthiness.png" },
+];
+
+const steps = [
+  { title: "Analyse des besoins", text: "Compréhension de vos processus métiers, de vos contraintes et de vos objectifs." },
+  { title: "Conseil et choix", text: "Recommandation de la solution la plus adaptée : Odoo, Akead, Restobar ou Microsoft." },
+  { title: "Développement", text: "Développement et personnalisation des modules selon vos processus spécifiques." },
+  { title: "Déploiement", text: "Déploiement et migration de vos données, de façon progressive et sécurisée." },
+  { title: "Support continu", text: "Maintenance, résolution d'incidents, mises à jour et nouvelles fonctionnalités." },
+];
+
+const faq = [
+  { q: "Quelle solution choisir entre Odoo, Akead et Microsoft pour mon entreprise ?", a: "Le choix dépend de la taille de votre entreprise, de vos besoins métiers et de votre secteur d'activité. Lors d'un premier échange, GVISION analyse votre environnement pour vous orienter vers la solution la plus adaptée." },
+  { q: "Est-ce que GVISION peut intégrer une solution à mes outils existants ?", a: "Oui. Nous réalisons des intégrations personnalisées avec vos logiciels existants (comptabilité, CRM, ERP, e-commerce, etc.) pour assurer un environnement fluide et connecté." },
+  { q: "Peut-on personnaliser complètement les solutions proposées ?", a: "Absolument. GVISION personnalise les solutions pour qu'elles correspondent à vos processus métiers spécifiques, développe des modules sur mesure et ajuste les interfaces selon vos besoins." },
+  { q: "Proposez-vous une formation après la mise en place de la solution ?", a: "Oui. Nous formons vos équipes à l'utilisation de l'outil déployé pour garantir une prise en main rapide et une adoption efficace." },
+  { q: "Quel type de support propose GVISION après le déploiement ?", a: "Nous assurons un support technique continu incluant la maintenance, la résolution d'incidents, les mises à jour et l'ajout de nouvelles fonctionnalités selon l'évolution de votre activité." },
+];
+---
+<Layout title="Business Applications à Bruxelles : Odoo, ERP & CRM | GVISION" description="Digitalisez vos processus avec GVISION : Odoo, Restobar, Akead ERP et Microsoft Dynamics 365. Intégration d'applications métiers (ERP, CRM, POS) pour les PME à Bruxelles.">
+  <Header />
+  <main>
+    <ServiceHero title="Business Applications" crumb="Business Applications" eyebrow="" lead="" ctaText="" />
+
+    <!-- Intro : titre + paragraphe -->
+    <section class="section ba-lead">
+      <div class="container ba-lead__inner reveal">
+        <h2 class="ba-lead__title">
+          Digitalisez vos processus avec<br />
+          <span class="accent">des applications métier adaptées</span>
+        </h2>
+        <div class="ba-lead__text">
+          <p>Chez GVISION, nous vous accompagnons dans la mise en place d'applications professionnelles adaptées à vos besoins métiers. Aujourd'hui, <strong>95 % des entreprises</strong> ayant intégré un ERP ou un CRM constatent une amélioration significative de leur productivité.</p>
+          <p>Nous déployons les meilleures solutions du marché — <strong>Odoo, Akead ERP, Restobar</strong> et <strong>Microsoft Dynamics 365</strong> — et les intégrons à votre environnement existant.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFeatures
+      eyebrow="Nos solutions"
+      title={'Nos solutions de <span class="accent">Business Applications</span>'}
+      paragraphs={[
+        "De la gestion commerciale (CRM, ventes, facturation) à la gestion opérationnelle (projets, inventaire, RH), nous choisissons et intégrons la solution la plus adaptée à votre activité.",
+      ]}
+      ctaText="Planifier un appel"
+      items={solutions}
+    />
+
+    <ServicePillars
+      eyebrow="Pourquoi GVISION"
+      title={'Pourquoi choisir <span class="accent">GVISION&nbsp;?</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'Méthode de <span class="accent">déploiement</span>'}
+      steps={steps}
+    />
+
+    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+
+    <!-- Bloc SEO -->
+    <section class="section ba-seo section--soft">
+      <div class="container ba-seo__inner">
+        <h2 class="ba-seo__h1">Business Applications à Bruxelles : Odoo, CRM et ERP pour votre entreprise</h2>
+        <p>Les Business Applications transforment la manière dont les entreprises gèrent leurs opérations. Chez GVISION à Bruxelles, nous déployons les meilleures solutions du marché : Odoo, Akead ERP, Restobar et Microsoft Dynamics 365, pour digitaliser et optimiser vos processus métiers.</p>
+
+        <h3>Pourquoi intégrer une Business Application ?</h3>
+        <p>Une Business Application centralise vos processus (ventes, stocks, comptabilité, RH) sur une plateforme unique. 95 % des entreprises ayant intégré un ERP ou un CRM constatent un gain de productivité, une meilleure visibilité et une réduction des erreurs.</p>
+
+        <h3>Nos solutions à Bruxelles</h3>
+        <p><strong>Odoo</strong> : la suite open source complète et modulaire. <strong>Restobar</strong> : la caisse HORECA certifiée SPF Finances. <strong>Akead ERP</strong> : la solution pour grossistes. <strong>Microsoft Dynamics 365</strong> : CRM et ERP connectés, avec Power Platform.</p>
+
+        <h3>Une méthode structurée en 5 étapes</h3>
+        <p>Analyse des besoins, conseil et choix de la solution, développement et personnalisation, déploiement et migration des données, puis support continu — GVISION garantit le succès de votre projet, de bout en bout, avec une équipe certifiée basée à Bruxelles.</p>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .ba-lead { padding-block: clamp(48px, 7vw, 90px); }
+  .ba-lead__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .ba-lead__title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .ba-lead__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-primary); }
+  .ba-lead__text { max-width: 720px; margin-inline: auto; }
+  .ba-lead__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .ba-lead__text strong { color: var(--color-accent); }
+
+  .ba-seo__inner { max-width: 860px; }
+  .ba-seo__h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 20px; }
+  .ba-seo h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+  .ba-seo p { color: var(--color-text); margin-bottom: 14px; }
+  .ba-seo strong { color: var(--color-accent); }
+</style>

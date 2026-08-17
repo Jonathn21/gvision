@@ -1,0 +1,71 @@
+---
+const poles = [
+  {
+    tag: "IT",
+    title: "Support & Infogérance",
+    text: "Pour l'ensemble de vos besoins en informatique et support IT.",
+    icon: "M9 17H7A5 5 0 0 1 7 7h1M15 7h2a5 5 0 0 1 0 10h-1M8 12h8",
+  },
+  {
+    tag: "Sécurité",
+    title: "Sûreté & Surveillance",
+    text: "Pour vos solutions de vidéosurveillance, alarmes, contrôle d'accès et détection incendie.",
+    icon: "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z",
+  },
+  {
+    tag: "Digital",
+    title: "Web & Applications",
+    text: "Pour le développement de sites web, e-commerce et applications sur mesure.",
+    icon: "M3 5h18M3 5v14h18V5M8 21h8M3 9h18",
+  },
+];
+---
+<section class="section poles">
+  <div class="container">
+    <p class="poles__intro reveal">
+      GVISION s'articule autour de <strong>trois pôles d'expertise</strong> pour répondre à
+      l'ensemble de vos besoins technologiques et digitaux.
+    </p>
+    <div class="poles__grid">
+      {
+        poles.map((p, i) => (
+          <article class="pole reveal" style={`transition-delay:${i * 90}ms`}>
+            <div class="pole__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={p.icon} />
+              </svg>
+            </div>
+            <span class="pole__tag">{p.tag}</span>
+            <h3 class="pole__title">{p.title}</h3>
+            <p class="pole__text">{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .poles__intro {
+    text-align: center; font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 500;
+    color: var(--color-slate); max-width: 780px; margin: 0 auto 48px; line-height: 1.5;
+  }
+  .poles__intro strong { color: var(--color-primary); }
+  .poles__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pole {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 34px 30px; box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.7s ease;
+  }
+  .pole:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .pole__icon {
+    width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--color-primary), #a4abef); color: #fff; margin-bottom: 20px;
+  }
+  .pole__icon svg { width: 28px; height: 28px; }
+  .pole__tag { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); }
+  .pole__title { font-size: 1.3rem; margin: 8px 0 10px; }
+  .pole__text { color: var(--color-muted); font-size: 0.98rem; }
+
+  @media (max-width: 860px) { .poles__grid { grid-template-columns: 1fr; } }
+</style>

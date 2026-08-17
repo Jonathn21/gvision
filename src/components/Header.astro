@@ -1,0 +1,383 @@
+---
+// Navigation principale — façon gvision.be
+// Un item de méga-menu est soit un lien { label, href }, soit un parent { label, children:[...] }
+// dont le sous-panneau s'ouvre à droite AU SURVOL.
+const services = [
+  {
+    label: "Modern Workplace",
+    href: "/modern-workplace/",
+    items: [
+      { label: "Microsoft 365", href: "/microsoft-365/" },
+      { label: "Windows 365", href: "/windows-365/" },
+      { label: "Microsoft Sharepoint", href: "/microsoft-sharepoint/" },
+      { label: "Microsoft Teams", href: "/microsoft-teams/" },
+      { label: "Microsoft Copilot", href: "/microsoft-copilot-gvision/" },
+      { label: "Identités et Accès", href: "/microsoft-entra/" },
+      { label: "Mobile Device Management (MDM)", href: "/microsoft-intune-mdm" },
+      { label: "Authentification Multifacteur (MFA)", href: "/authentification-multifacteur-mfa/" },
+      { label: "Téléphonie (VoIP)", href: "/voip/" },
+      { label: "Infogérance", href: "/modern-workplace/infogerance/" },
+    ],
+  },
+  {
+    label: "Infrastructure & Cloud",
+    href: "/infrastructure-et-cloud/",
+    items: [
+      {
+        label: "Infrastructure Cloud",
+        children: [
+          { label: "Serveurs Privés Virtuels (VPS)", href: "/serveur-prive-virtuel-vps/" },
+          { label: "Bureaux Virtuels (VDI)", href: "/bureau-virtuel-vdi/" },
+          { label: "Microsoft Azure", href: "/microsoft-azure/" },
+        ],
+      },
+      {
+        label: "Infrastructure Locale",
+        children: [
+          { label: "PC & Hardware", href: "/pc-hardware/" },
+          { label: "Serveurs & Stockages", href: "/serveurs-stockages/" },
+          { label: "Réseaux et Wifi", href: "/reseaux-et-wifi/" },
+          { label: "Firewall, VPN & ZTNA", href: "/firewall-vpn-ztna/" },
+        ],
+      },
+      {
+        label: "Backup et continuité",
+        children: [
+          { label: "Backup Cloud & Local", href: "/backup-cloud-local/" },
+          { label: "Backup Microsoft 365", href: "/backup-microsoft-365/" },
+          { label: "Disaster Recovery Plan (DRP)", href: "/disaster-recovery-plan-drp/" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Cybersécurité",
+    href: "/cybersecurite/",
+    items: [
+      { label: "Endpoint Protection (XDR / MDR)", href: "/endpoint-protection-xdr-mdr/" },
+      { label: "Network Detection and Response (NDR)", href: "/network-detection-and-response-ndr/" },
+      { label: "Firewall, VPN & ZTNA", href: "/firewall-vpn-ztna/" },
+      { label: "Authentification Multifacteur (MFA)", href: "/authentification-multifacteur-mfa/" },
+      { label: "Protection des identités & Accès", href: "/cybersecurite/" },
+      { label: "Backup & Disaster Recovery", href: "/backup-cloud-local/" },
+      {
+        label: "Gouvernance & Conformité",
+        children: [
+          { label: "Accompagnement conformité ISO, NIS2, GDPR", href: "/cybersecurite/" },
+          { label: "Audit Sécurité", href: "/cybersecurite/" },
+          { label: "Audit Licences", href: "/cybersecurite/" },
+        ],
+      },
+      { label: "Formation & Sensibilisation", href: "/formations" },
+    ],
+  },
+  {
+    label: "Business Applications",
+    href: "/business-applications/",
+    items: [
+      { label: "Odoo", href: "/business-applications/" },
+      { label: "Restobar", href: "/business-applications/" },
+    ],
+  },
+  {
+    label: "VoIP",
+    href: "/voip/",
+    items: [
+      { label: "Yeastar", href: "/voip/" },
+      { label: "Teams Phone", href: "/voip/" },
+    ],
+  },
+  {
+    label: "IA",
+    href: "/ia/",
+    items: [
+      { label: "MCP & Agents", href: "/ia/" },
+      { label: "Chatbots & Callbots", href: "/ia/" },
+      { label: "Automations IA", href: "/ia/" },
+      { label: "SOP, RAG & Wiki", href: "/ia/" },
+    ],
+  },
+];
+
+const aboutLinks = [
+  { label: "Jobs", href: "/coming-soon" },
+  { label: "Réalisations", href: "/coming-soon" },
+  { label: "Formations", href: "/formations" },
+  { label: "Evenements", href: "/evenements" },
+];
+---
+
+<header class="header" id="site-header">
+  <div class="hcontainer">
+    <!-- Rangée 1 : logo + liens secondaires + langue + recherche -->
+    <div class="row row--top">
+      <a href="/" class="brand" aria-label="GVISION accueil">
+        <img src="/wp-content/uploads/2025/05/GVISION-IT-4955-scaled.png" alt="GVISION" height="34" />
+      </a>
+
+      <nav class="topnav" aria-label="Liens secondaires">
+        <a href="/prix/">Prix</a>
+        <a href="/blog/">Blog</a>
+        <div class="dd">
+          <button class="dd__btn">À propos de nous <span aria-hidden="true">▾</span></button>
+          <div class="dd__menu">
+            {aboutLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+          </div>
+        </div>
+        <a href="/contacts/">Contact</a>
+
+        <div class="dd dd--lang">
+          <button class="dd__btn">FR <span aria-hidden="true">▾</span></button>
+          <div class="dd__menu dd__menu--right">
+            <a href="/nl/">NL</a>
+            <a href="/en/">EN</a>
+          </div>
+        </div>
+
+        <div class="search" id="search">
+          <button class="search-btn" id="search-toggle" aria-label="Recherche" aria-expanded="false">
+            <svg class="s-ic s-ic--search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <svg class="s-ic s-ic--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+          <form class="search-panel" role="search" id="search-form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input type="search" placeholder="Recherche ..." aria-label="Recherche" />
+          </form>
+        </div>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Rangée 2 : menu services (aligné à gauche) + bouton SUPPORT -->
+    <div class="row row--main">
+      <nav class="mainnav" aria-label="Menu principal">
+        <ul class="mainnav__list">
+          {
+            services.map((s) => (
+              <li class="mainnav__item">
+                <a href={s.href} class="mainnav__link">
+                  {s.label}
+                  <span class="mainnav__caret" aria-hidden="true">▾</span>
+                </a>
+                <div class="mega">
+                  <ul class="mega__list">
+                    {s.items.map((it) =>
+                      it.children ? (
+                        <li class="mega__item mega__item--parent">
+                          <span class="mega__parent">
+                            {it.label}<span class="mega__arrow" aria-hidden="true">›</span>
+                          </span>
+                          <ul class="submenu">
+                            {it.children.map((c) => (
+                              <li><a href={c.href}>{c.label}</a></li>
+                            ))}
+                          </ul>
+                        </li>
+                      ) : (
+                        <li class="mega__item">
+                          <a href={it.href}>{it.label}</a>
+                        </li>
+                      )
+                    )}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+          <li class="mainnav__item">
+            <a href="/modern-workplace/infogerance/" class="mainnav__link">Infogérance</a>
+          </li>
+        </ul>
+      </nav>
+      <a href="/support" class="btn-support">SUPPORT</a>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      {services.map((s) => <a href={s.href} class="mobile-menu__link">{s.label}</a>)}
+      <a href="/modern-workplace/infogerance/" class="mobile-menu__link">Infogérance</a>
+      <hr />
+      <a href="/prix/" class="mobile-menu__link">Prix</a>
+      <a href="/blog/" class="mobile-menu__link">Blog</a>
+      {aboutLinks.map((l) => <a href={l.href} class="mobile-menu__link">{l.label}</a>)}
+      <a href="/contacts/" class="mobile-menu__link">Contact</a>
+      <a href="/support" class="btn-support" style="margin-top:14px;text-align:center">SUPPORT</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border);
+    transition: box-shadow 0.3s;
+  }
+  .header.is-scrolled { box-shadow: 0 6px 24px rgba(48, 64, 73, 0.08); }
+
+  .hcontainer { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(24px, 3vw, 48px); }
+  .row { display: flex; align-items: center; }
+  .row--top { justify-content: space-between; min-height: 70px; border-bottom: 1px solid var(--color-border); }
+  .brand img { height: 34px; width: auto; }
+
+  .topnav { display: flex; align-items: center; gap: 30px; }
+  .topnav > a, .dd__btn { font-size: 0.95rem; font-weight: 500; color: var(--color-slate); transition: color 0.2s; }
+  .topnav > a:hover, .dd__btn:hover { color: var(--color-primary); }
+
+  .dd { position: relative; }
+  .dd__btn { display: inline-flex; align-items: center; gap: 5px; }
+  .dd__menu {
+    position: absolute; top: 100%; left: 0; background: #fff; min-width: 180px;
+    border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 8px; margin-top: 6px;
+    opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.2s; z-index: 20;
+  }
+  .dd__menu--right { left: auto; right: 0; min-width: 90px; }
+  .dd:hover .dd__menu { opacity: 1; visibility: visible; transform: none; }
+  .dd__menu a { display: block; color: var(--color-text); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .dd__menu a:hover { background: var(--color-bg-soft); color: var(--color-primary); }
+
+  .search { position: relative; }
+  .search-btn { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--color-bg-soft); color: var(--color-slate); transition: background 0.2s, color 0.2s; }
+  .search-btn:hover { background: var(--color-primary); color: #fff; }
+  .search-btn .s-ic { width: 18px; height: 18px; grid-area: 1 / 1; }
+  .s-ic--close { display: none; }
+  .search.is-open .s-ic--search { display: none; }
+  .search.is-open .s-ic--close { display: block; }
+
+  .search-panel {
+    position: absolute; top: calc(100% + 16px); right: 0; z-index: 40;
+    display: flex; align-items: center; gap: 14px;
+    background: var(--color-slate); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    padding: 22px 26px; min-width: 520px;
+    opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.2s ease;
+  }
+  .search.is-open .search-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+  .search-panel > svg { width: 20px; height: 20px; color: #cdd5da; flex: 0 0 auto; }
+  .search-panel input {
+    flex: 1; background: transparent; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff; font-family: inherit; font-size: 1rem; padding: 8px 2px; outline: none;
+  }
+  .search-panel input::placeholder { color: #9fb0ba; }
+  .search-panel input:focus { border-bottom-color: var(--color-secondary); }
+
+  /* Rangée 2 — alignée à gauche, SUPPORT à droite */
+  .row--main { justify-content: space-between; gap: 24px; padding-block: 14px; }
+  .mainnav { flex: 1; min-width: 0; }
+  .mainnav__list { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; justify-content: flex-start; }
+  .mainnav__item { position: relative; }
+  .mainnav__link {
+    display: inline-flex; align-items: center; gap: 5px; padding: 10px 14px;
+    font-weight: 600; font-size: 0.92rem; color: var(--color-accent); border-radius: var(--radius-pill);
+    transition: color 0.2s, background 0.2s; white-space: nowrap;
+  }
+  .mainnav__link:hover { color: var(--color-accent); background: var(--color-bg-soft); }
+  .mainnav__caret { font-size: 0.55rem; opacity: 0.6; transition: transform 0.2s; }
+  .mainnav__item:hover .mainnav__caret { transform: rotate(180deg); }
+
+  /* Méga-menu (panneau foncé) */
+  .mega {
+    position: absolute; top: calc(100% + 8px); left: 0; transform: translateY(10px);
+    background: var(--color-slate); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    padding: 14px; min-width: 300px; opacity: 0; visibility: hidden; transition: all 0.22s ease; z-index: 30;
+  }
+  .mainnav__item:hover .mega { opacity: 1; visibility: visible; transform: translateY(0); }
+  .mega__list { display: grid; gap: 2px; }
+  .mega__item { position: relative; }
+  .mega__item > a,
+  .mega__parent {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 11px 16px; border-radius: 10px; font-size: 0.92rem; color: #eef2f5;
+    white-space: nowrap; transition: background 0.15s, color 0.15s; cursor: pointer; position: relative;
+  }
+  .mega__item > a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+  .mega__parent { font-weight: 700; }
+  .mega__arrow { font-size: 0.8rem; opacity: 0.55; transition: color 0.15s, opacity 0.15s; }
+  .mega__item--parent:hover > .mega__parent { color: #f6a488; }
+  .mega__item--parent:hover > .mega__parent .mega__arrow { color: #f6a488; opacity: 1; }
+  .mega__item--parent:hover > .mega__parent::after {
+    content: ""; position: absolute; left: 16px; bottom: 5px; width: 30px; height: 2px;
+    background: #f6a488; border-radius: 2px;
+  }
+
+  /* Sous-panneau — s'ouvre à droite UNIQUEMENT au survol du parent */
+  .submenu {
+    position: absolute; top: -14px; left: calc(100% + 10px);
+    background: var(--color-slate); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    padding: 14px; min-width: 275px; display: grid; gap: 2px;
+    opacity: 0; visibility: hidden; transform: translateX(6px); transition: all 0.18s ease; z-index: 5;
+  }
+  .submenu::before { content: ""; position: absolute; left: -14px; top: 0; width: 14px; height: 100%; }
+  .mega__item--parent:hover > .submenu { opacity: 1; visibility: visible; transform: translateX(0); }
+  .submenu li a { display: block; padding: 11px 16px; border-radius: 10px; font-size: 0.92rem; color: #eef2f5; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+  .submenu li a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+  .btn-support {
+    border: 1.5px solid var(--color-border); color: var(--color-accent); font-weight: 700;
+    font-size: 0.82rem; letter-spacing: 0.05em; padding: 11px 30px; border-radius: var(--radius-pill);
+    transition: all 0.2s; white-space: nowrap; flex: 0 0 auto;
+  }
+  .btn-support:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+  /* Burger + mobile */
+  .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+  .burger span { width: 24px; height: 2px; background: var(--color-accent); border-radius: 2px; transition: 0.3s; }
+  .burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.is-open span:nth-child(2) { opacity: 0; }
+  .burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu { display: none; background: #fff; border-top: 1px solid var(--color-border); max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .mobile-menu nav { display: flex; flex-direction: column; padding: 8px 24px 24px; gap: 2px; }
+  .mobile-menu__link { padding: 12px 4px; border-bottom: 1px solid var(--color-border); font-weight: 600; color: var(--color-accent); }
+  .mobile-menu hr { border: none; border-top: 1px solid var(--color-border); margin: 8px 0; }
+
+  @media (max-width: 1200px) {
+    .row--main, .topnav { display: none; }
+    .row--top { min-height: 62px; }
+    .burger { display: flex; }
+    .mobile-menu { display: block; }
+    .mobile-menu.is-open { max-height: 90vh; overflow-y: auto; }
+  }
+</style>
+
+<script>
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("mobile-menu");
+  burger?.addEventListener("click", () => {
+    const open = burger.classList.toggle("is-open");
+    menu?.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  });
+
+  const header = document.getElementById("site-header");
+  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 10);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Recherche : ouvrir/fermer le champ au clic sur la loupe
+  const search = document.getElementById("search");
+  const searchToggle = document.getElementById("search-toggle");
+  const searchForm = document.getElementById("search-form");
+  searchToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = search?.classList.toggle("is-open");
+    searchToggle.setAttribute("aria-expanded", String(!!open));
+    if (open) (search?.querySelector("input") as HTMLInputElement | null)?.focus();
+  });
+  searchForm?.addEventListener("submit", (e) => e.preventDefault());
+  document.addEventListener("click", (e) => {
+    if (search && !search.contains(e.target as Node)) search.classList.remove("is-open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") search?.classList.remove("is-open");
+  });
+</script>

@@ -1,0 +1,46 @@
+---
+export interface Props {
+  title: string;
+  lead: string;
+  eyebrow?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  parent?: { label: string; href: string };
+  crumb?: string;
+}
+const { title, lead, eyebrow = "Nos services", ctaText = "Planifier un appel", ctaHref = "/contacts/", parent, crumb } = Astro.props;
+---
+<section class="shero">
+  <div class="shero__bg" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+  </div>
+  <div class="container shero__inner reveal">
+    <nav class="crumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a><span aria-hidden="true">/</span>
+      {parent && (<><a href={parent.href}>{parent.label}</a><span aria-hidden="true">/</span></>)}
+      <span>{crumb || title}</span>
+    </nav>
+    {eyebrow && <span class="shero__eyebrow">/ {eyebrow} /</span>}
+    <h1 class="shero__title" set:html={title}></h1>
+    {lead && <p class="shero__lead">{lead}</p>}
+    {ctaText && <a href={ctaHref} class="btn btn--primary">{ctaText} →</a>}
+  </div>
+</section>
+
+<style>
+  .shero { position: relative; overflow: hidden; }
+  .shero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #fdeee9 0%, #f4f1fb 50%, #eae7fb 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
+  .blob--1 { width: 420px; height: 420px; background: rgba(128,136,230,0.4); top: -120px; right: 6%; }
+  .blob--2 { width: 360px; height: 360px; background: rgba(255,194,170,0.5); bottom: -140px; left: 3%; }
+
+  .shero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: clamp(56px, 9vw, 120px); }
+  .crumb { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 22px; }
+  .crumb a:hover { color: var(--color-primary); }
+  .crumb span:last-child { color: var(--color-accent); font-weight: 600; }
+
+  .shero__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); margin-bottom: 18px; opacity: 0.85; }
+  .shero__title { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -0.02em; margin-bottom: 20px; max-width: 900px; }
+  .shero__lead { font-size: 1.14rem; color: var(--color-slate); max-width: 640px; margin-bottom: 32px; }
+</style>

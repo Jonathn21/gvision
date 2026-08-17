@@ -1,0 +1,61 @@
+---
+const stats = [
+  { value: 1500, suffix: "+", label: "Appareils Managés" },
+  { value: 310, suffix: "+", label: "Clients Supportés" },
+  { value: 20, suffix: "+", label: "Années d'Expériences" },
+];
+---
+<section class="statsband">
+  <div class="container">
+    <div class="statsband__box reveal">
+      <div class="statsband__mission">
+        <p class="mission__lead">Notre mission : <strong>"simplifier votre IT"</strong>.</p>
+        <p class="mission__text">
+          Nous analysons votre environnement existant, optimisons votre efficacité quotidienne et
+          construisons avec vous une stratégie tournée vers l'avenir.
+        </p>
+      </div>
+      <div class="statsband__stats">
+        {
+          stats.map((s) => (
+            <div class="stat">
+              <div class="stat__num"><span data-count={s.value}>0</span>{s.suffix}</div>
+              <div class="stat__label">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .statsband { padding-block: clamp(28px, 4vw, 48px); }
+  .statsband__box {
+    background: var(--color-slate); color: #fff; border-radius: var(--radius-lg);
+    padding: clamp(36px, 5vw, 60px) clamp(28px, 5vw, 64px);
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center;
+  }
+
+  .mission__lead { font-size: 1.15rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .mission__lead strong { font-weight: 700; }
+  .mission__text { color: #b9c2ca; font-size: 0.95rem; max-width: 420px; }
+
+  .statsband__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat { position: relative; text-align: left; }
+  .stat:not(:last-child)::after {
+    content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    height: 58%; width: 1px; background: rgba(255, 255, 255, 0.15);
+  }
+  .stat__num { font-size: clamp(1.9rem, 2.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--color-secondary); white-space: nowrap; }
+  .stat__label { margin-top: 6px; font-size: 0.82rem; color: #b9c2ca; font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .statsband__box { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 560px) {
+    .statsband__stats { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .stat { text-align: center; }
+    .stat:not(:last-child)::after { display: none; }
+  }
+</style>

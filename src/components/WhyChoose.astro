@@ -1,0 +1,60 @@
+---
+const items = [
+  { title: "Réactivité", img: "/wp-content/uploads/2025/05/reactivite.png" },
+  { title: "Expertise", img: "/wp-content/uploads/2025/05/expertise.png" },
+  { title: "Fiabilité", img: "/wp-content/uploads/2025/05/fiabilite-1.png" },
+  { title: "Proximité", img: "/wp-content/uploads/2025/05/proximite.png" },
+  { title: "Innovation", img: "/wp-content/uploads/2025/05/innovation.png" },
+  { title: "Performance", img: "/wp-content/uploads/2025/05/performance.png" },
+  { title: "Engagement", img: "/wp-content/uploads/2025/05/fiabilite.png" },
+];
+---
+<section class="section why">
+  <div class="container">
+    <div class="why__head reveal">
+      <h2 class="why__heading">Pourquoi nous choisir&nbsp;?</h2>
+    </div>
+    <div class="why__grid">
+      {
+        items.map((it, i) => (
+          <div class="why__card reveal" style={`transition-delay:${(i % 7) * 70}ms`}>
+            <div class="why__icon"><img src={it.img} alt={it.title} loading="lazy" /></div>
+            <h3 class="why__name">{it.title}</h3>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .why__head { text-align: center; margin-bottom: 44px; }
+  .why__heading {
+    font-size: clamp(2.4rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(128, 136, 230, 0.4);
+  }
+
+  .why__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px; align-items: start; }
+  .why__card {
+    background: #ece9fb; border: 1px solid #ded9f6; border-radius: var(--radius);
+    padding: 26px 14px; text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.7s ease;
+  }
+  /* décalage en vague, façon original */
+  .why__card:nth-child(even) { transform: translateY(32px); }
+  .why__card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .why__card:nth-child(even):hover { transform: translateY(26px); }
+  .why__icon {
+    width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 18px; display: grid; place-items: center;
+    background: #fff; box-shadow: var(--shadow-sm);
+  }
+  .why__icon img { width: 42px; height: 42px; object-fit: contain; }
+  .why__name { font-size: 1rem; color: var(--color-accent); font-weight: 700; }
+
+  @media (max-width: 1100px) {
+    .why__grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .why__card:nth-child(even) { transform: none; }
+    .why__card:nth-child(even):hover { transform: translateY(-6px); }
+  }
+  @media (max-width: 640px) { .why__grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

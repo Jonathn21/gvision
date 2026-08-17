@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceFeatures from "../components/service/ServiceFeatures.astro";
+import ServicePillars from "../components/service/ServicePillars.astro";
+import ServiceSteps from "../components/service/ServiceSteps.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const solutions = [
+  { title: "Microsoft 365", text: "Une suite de plus de 30 applis cloud pour une collaboration efficace, mobile et protégée.", href: "/microsoft-365/", img: "/wp-content/uploads/2025/01/Microsoft-365.svg" },
+  { title: "Windows 365", text: "Votre bureau Windows, disponible où que vous soyez et à partir de n'importe quel appareil.", href: "/windows-365/", img: "/wp-content/uploads/2025/01/Windows-365.svg" },
+  { title: "Sharepoint", text: "Collaborez en temps réel et partagez vos documents de manière sécurisée, où que vous soyez.", href: "/microsoft-sharepoint/", img: "/wp-content/uploads/2025/08/Microsoft-Sharepoint.webp" },
+  { title: "Microsoft Teams", text: "Communiquez, collaborez et organisez vos réunions efficacement, à tout moment.", href: "/microsoft-teams/", img: "/wp-content/uploads/2025/05/Microsoft_Teams.png" },
+  { title: "Microsoft Copilot", text: "Optimisez vos tâches quotidiennes et rendez votre travail plus rapide grâce à l'IA de Microsoft.", href: "/microsoft-copilot-gvision/", img: "/wp-content/uploads/2025/05/Copilot-Logo-scaled.png" },
+  { title: "Identités et accès", text: "Sécurisez et gérez l'accès aux ressources de votre entreprise via une solution IAM dans le cloud.", href: "/microsoft-entra/", img: "/wp-content/uploads/2025/05/Entra-ID.png" },
+  { title: "Mobile Device Management (MDM)", text: "Gérez et déployez vos appareils de manière automatisée et sécurisée avec Microsoft Intune.", href: "/microsoft-intune-mdm", img: "/wp-content/uploads/2025/05/Microsoft-intune.png" },
+  { title: "Authentification Multifacteur (MFA)", text: "Protégez l'accès à vos ressources d'entreprise en implémentant une solution MFA.", href: "/authentification-multifacteur-mfa/", img: "/wp-content/uploads/2025/05/Microsoft_Authenticator_iOS_icon.webp" },
+  { title: "Téléphonie (VoIP)", text: "Répondez à vos appels professionnels où que vous soyez, comme si vous étiez au bureau.", href: "/voip/", img: "/wp-content/uploads/2025/05/VOIP.png" },
+  { title: "Infogérance", text: "Bénéficiez d'un accompagnement sur-mesure grâce à nos services de support.", href: "/modern-workplace/infogerance/", img: "/wp-content/uploads/2025/05/help-desk.png" },
+];
+
+const pillars = [
+  { title: "Expertise IT", text: "Solutions IT complètes, personnels expérimentés, qualifiés et certifiés.", img: "/wp-content/uploads/2025/05/Expert-IT.png" },
+  { title: "Service Personnalisé", text: "Approche sur mesure, adaptée à chaque client et chaque projet.", img: "/wp-content/uploads/2025/05/management.png" },
+  { title: "Réactivité Assurée", text: "Interventions rapides, support efficace et suivi régulier.", img: "/wp-content/uploads/2025/05/responsive.png" },
+  { title: "Partenaire de Confiance", text: "Accompagnement durable pour votre croissance et votre sécurité numérique.", img: "/wp-content/uploads/2025/05/trustworthiness.png" },
+];
+
+const steps = [
+  { title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos usages existants." },
+  { title: "Conception", text: "Conception d'une solution sur mesure adaptée à vos objectifs." },
+  { title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
+  { title: "Formation", text: "Formation de vos utilisateurs aux nouveaux outils et aux bonnes pratiques de sécurité." },
+  { title: "Support continu", text: "Maintenance, monitoring et mises à jour pour une IT toujours performante." },
+];
+
+const faq = [
+  { q: "Qu'est-ce qu'une solution Modern Workplace ?", a: "Le Modern Workplace désigne un environnement de travail numérique qui intègre les dernières technologies pour permettre aux collaborateurs de travailler efficacement, en toute sécurité, depuis n'importe où. Il repose sur des outils comme Microsoft 365, Intune et Teams, et propose des services de gestion, de sécurité et de support." },
+  { q: "Quels sont les avantages d'un Modern Workplace pour mon entreprise ?", a: "Un Modern Workplace augmente la productivité, favorise la collaboration à distance, renforce la sécurité des données et améliore l'expérience des collaborateurs. Il permet aussi une meilleure flexibilité du travail, une réduction des coûts IT et une gestion simplifiée des appareils." },
+  { q: "Mon entreprise est-elle trop petite pour bénéficier d'une solution Modern Workplace ?", a: "Non, les solutions Modern Workplace sont adaptables à toutes les tailles d'entreprises, des PME aux grandes organisations. Chez GVISION, nous proposons des solutions sur-mesure qui prennent en compte votre budget, votre structure et vos objectifs de croissance." },
+  { q: "Est-ce que le Modern Workplace est compatible avec mes outils existants ?", a: "Dans la majorité des cas, oui. Nous analysons vos outils actuels et proposons une intégration progressive ou complète avec des solutions modernes comme Microsoft 365, sans perturber votre fonctionnement quotidien." },
+  { q: "Comment se passe la sécurité dans un environnement Modern Workplace ?", a: "La sécurité est au cœur de la démarche : authentification multifacteur (MFA), chiffrement des données, gestion sécurisée des appareils mobiles, mises à jour automatiques et surveillance continue contre les cybermenaces." },
+];
+---
+<Layout title="Modern Workplace à Bruxelles pour PME | GVISION" description="Créez un environnement de travail moderne, sécurisé et collaboratif avec GVISION : Microsoft 365, Teams, Windows 365, Intune, MFA et VoIP pour les PME à Bruxelles.">
+  <Header />
+  <main>
+    <ServiceHero title="Modern Workplace" crumb="Modern Workplace" eyebrow="" lead="" ctaText="" />
+
+    <!-- Intro : titre + paragraphes -->
+    <section class="section mw-lead">
+      <div class="container mw-lead__inner reveal">
+        <h2 class="mw-lead__title">
+          Créez un environnement de travail<br />
+          <span class="accent">moderne, sécurisé et collaboratif</span>
+        </h2>
+        <div class="mw-lead__text">
+          <p>Avec l'essor du <strong>télétravail</strong> et des modes de <strong>travail hybrides</strong>, les besoins des entreprises évoluent : vos collaborateurs doivent pouvoir accéder à leurs outils, leurs données et leur équipe en toute sécurité, où qu'ils soient.</p>
+          <p>Le <strong>Modern Workplace</strong> est un environnement numérique qui répond à ces enjeux en combinant mobilité, collaboration en ligne et protection des informations. Grâce à des solutions cloud modernes comme Microsoft 365, vos équipes peuvent travailler efficacement depuis n'importe quel appareil.</p>
+          <p>Le Modern Workplace transforme votre organisation pour la rendre plus agile, plus connectée et mieux préparée aux défis du travail à distance.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFeatures
+      title={'Votre bureau partout et en <span class="accent">sécurité</span>'}
+      paragraphs={[
+        "Offrez à vos équipes la liberté de collaborer en toute sécurité — en télétravail, au bureau ou en déplacement — sur n'importe quel appareil et avec un accès instantané aux dernières données.",
+        "Nos solutions transforment votre organisation en un environnement hybride, moderne, agile et parfaitement sécurisé, grâce à des outils cloud comme Microsoft 365.",
+      ]}
+      ctaText="Planifier un appel"
+      items={solutions}
+    />
+
+    <ServicePillars
+      eyebrow="Pourquoi GVISION"
+      title={'Pourquoi choisir <span class="accent">GVISION&nbsp;?</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'Méthode de <span class="accent">déploiement</span>'}
+      steps={steps}
+    />
+
+    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+
+    <!-- Bloc SEO -->
+    <section class="section mw-seo section--soft">
+      <div class="container mw-seo__inner">
+        <h2 class="mw-seo__h1">Modern Workplace Bruxelles : l'avenir du travail hybride</h2>
+        <p>Le Modern Workplace à Bruxelles est bien plus qu'une simple suite d'outils. C'est un environnement numérique complet qui fusionne mobilité, collaboration en temps réel et cybersécurité. Avec l'essor du télétravail, vos collaborateurs doivent accéder à leurs données partout, de manière sécurisée. GVISION conçoit et déploie cet environnement pour les PME bruxelloises.</p>
+
+        <h3>Les piliers de votre environnement de travail moderne</h3>
+        <p>Pour réussir votre transition vers un Modern Workplace, nous activons les meilleures solutions cloud de l'écosystème Microsoft :</p>
+        <ul>
+          <li><strong>Microsoft 365 &amp; Teams</strong> : le cœur de la collaboration et de la communication unifiée.</li>
+          <li><strong>SharePoint &amp; OneDrive</strong> : pour le partage documentaire sécurisé et la co-édition.</li>
+          <li><strong>Windows 365</strong> : votre bureau cloud disponible sur n'importe quel appareil.</li>
+        </ul>
+
+        <h3>Sécurité et mobilité : la méthode GVISION</h3>
+        <p>Travailler de n'importe où ne doit pas compromettre vos données. Nous intégrons nativement l'<strong>authentification multifacteur (MFA)</strong>, <strong>Microsoft Intune (MDM)</strong> pour gérer vos appareils à distance, et la <strong>téléphonie VoIP</strong> pour rester joignable sur votre numéro professionnel, même en déplacement.</p>
+
+        <h3>Un accompagnement local à Bruxelles</h3>
+        <p>Choisir GVISION, c'est opter pour une expertise de proximité. Nous comprenons les défis uniques des PME belges et proposons un support technique réactif, capable d'intervenir rapidement sur site ou à distance. Nos solutions respectent les normes européennes (RGPD) et s'appuient sur le chiffrement et une surveillance continue (SOC).</p>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .mw-lead { padding-block: clamp(48px, 7vw, 90px); }
+  .mw-lead__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .mw-lead__title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .mw-lead__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-primary); }
+  .mw-lead__text { max-width: 720px; margin-inline: auto; }
+  .mw-lead__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .mw-lead__text strong { color: var(--color-accent); }
+
+  .mw-seo__inner { max-width: 860px; }
+  .mw-seo__h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 20px; }
+  .mw-seo h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+  .mw-seo p { color: var(--color-text); margin-bottom: 14px; }
+  .mw-seo ul { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 14px; }
+  .mw-seo li { position: relative; padding-left: 22px; color: var(--color-text); }
+  .mw-seo li::before { content: "→"; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
+</style>

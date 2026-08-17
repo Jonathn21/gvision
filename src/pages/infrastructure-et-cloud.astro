@@ -1,0 +1,147 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceFeatures from "../components/service/ServiceFeatures.astro";
+import ServicePillars from "../components/service/ServicePillars.astro";
+import ServiceSteps from "../components/service/ServiceSteps.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const cloud = [
+  { title: "Serveur Privé Virtuel (VPS)", text: "Votre propre serveur dans le cloud, avec la flexibilité et la puissance d'un serveur dédié, mais sans les tracas de gestion matérielle ni les coûts élevés.", href: "/serveur-prive-virtuel-vps/", img: "/wp-content/uploads/2025/05/cloud-server.png" },
+  { title: "Bureau Virtuel (VDI)", text: "Votre bureau Windows, disponible où que vous soyez et à partir de n'importe quel appareil.", href: "/bureau-virtuel-vdi/", img: "/wp-content/uploads/2025/01/Windows-365.svg" },
+  { title: "Microsoft Azure", text: "Plateforme cloud puissante et sécurisée, avec la liberté de payer uniquement ce que vous consommez.", href: "/microsoft-azure/", img: "/wp-content/uploads/2025/05/Microsoft-Azure-scaled.png" },
+];
+
+const local = [
+  { title: "PC & Hardware", text: "Besoin de nouveaux ordinateurs performants ? Nous vous conseillons, livrons et installons tout type d'équipements informatiques.", href: "/pc-hardware/", img: "/wp-content/uploads/2025/05/computer.png" },
+  { title: "Serveurs & Stockages", text: "Besoin d'un serveur local ou d'une solution de stockage SAN/NAS ? On vous accompagne dans le choix, l'installation et la gestion.", href: "/serveurs-stockages/", img: "/wp-content/uploads/2025/05/server.png" },
+  { title: "Réseau & Wifi", text: "Déploiement de réseaux LAN, VLAN, Wi-Fi professionnel et SD-WAN : des infrastructures fiables, sécurisées et adaptées à votre croissance.", href: "/reseaux-et-wifi/", img: "/wp-content/uploads/2025/05/wifi.png" },
+  { title: "Firewall & VPN / ZTNA", text: "Firewalls nouvelle génération, VPN professionnels et Zero Trust Network Access (ZTNA) pour contrôler et sécuriser vos accès.", href: "/firewall-vpn-ztna/", img: "/wp-content/uploads/2025/05/firewall-security.png" },
+];
+
+const backup = [
+  { title: "Backup Cloud et/ou Local", text: "Protégez vos données critiques grâce à une sauvegarde automatisée, chiffrée et sécurisée, dans le cloud, sur site ou les deux selon vos besoins.", href: "/backup-cloud-local/", img: "/wp-content/uploads/2025/05/data-recovery.png" },
+  { title: "Backup Microsoft 365", text: "Nous protégeons vos données SharePoint, Exchange, OneDrive, Teams et Entra ID avec une solution indépendante et une restauration rapide et fiable.", href: "/backup-microsoft-365/", img: "/wp-content/uploads/2025/01/Microsoft-365.svg" },
+  { title: "Disaster Recovery Plan (DRP)", text: "Un plan de reprise d'activité sur mesure pour garantir la restauration rapide de vos systèmes face aux cyberattaques, sinistres ou pannes majeures.", href: "/disaster-recovery-plan-drp/", img: "/wp-content/uploads/2025/05/disaster-recovery.png" },
+];
+
+const pillars = [
+  { title: "Expertise IT", text: "Solutions IT complètes, personnels expérimentés, qualifiés et certifiés.", img: "/wp-content/uploads/2025/05/Expert-IT.png" },
+  { title: "Service Personnalisé", text: "Approche sur mesure, adaptée à chaque client et chaque projet.", img: "/wp-content/uploads/2025/05/management.png" },
+  { title: "Réactivité Assurée", text: "Interventions rapides, support efficace et suivi régulier.", img: "/wp-content/uploads/2025/05/responsive.png" },
+  { title: "Partenaire de Confiance", text: "Accompagnement durable pour votre croissance et votre sécurité numérique.", img: "/wp-content/uploads/2025/05/trustworthiness.png" },
+];
+
+const steps = [
+  { title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos besoins existants." },
+  { title: "Conception", text: "Conception de l'architecture (cloud, locale ou hybride) adaptée à vos objectifs." },
+  { title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
+  { title: "Sécurisation", text: "Firewalls, VPN/ZTNA, sauvegardes et monitoring pour protéger votre infrastructure." },
+  { title: "Support continu", text: "Maintenance, supervision 24/7 et évolutions pour une IT toujours performante." },
+];
+
+const faq = [
+  { q: "Quelle est la différence entre une infrastructure cloud et traditionnelle ?", a: "L'infrastructure cloud est hébergée sur des serveurs distants accessibles via Internet. Elle offre une grande flexibilité et évolutivité : vous pouvez augmenter la puissance à tout moment, contrairement à une infrastructure locale physique." },
+  { q: "Comment garantissez-vous la sécurité de mon infrastructure cloud ?", a: "Nous mettons en place des protections avancées : chiffrement des données, firewalls, authentification multifacteur, ainsi qu'un service SOC et un monitoring 24/7 pour détecter toute anomalie en temps réel." },
+  { q: "Est-ce que la migration vers le cloud va interrompre mon activité ?", a: "Non, nous planifions la migration de manière progressive et sécurisée, souvent en dehors des heures critiques, afin de minimiser voire éviter toute interruption de vos services." },
+  { q: "Puis-je garder une partie de mon infrastructure en local tout en utilisant le cloud ?", a: "Oui, nous proposons des solutions hybrides qui combinent infrastructure locale et cloud pour s'adapter à vos contraintes techniques, réglementaires ou stratégiques." },
+  { q: "Que se passe-t-il si mon entreprise grandit ou change de besoin ?", a: "Notre service est évolutif : nous ajustons votre infrastructure pour accompagner votre croissance, intégrer de nouveaux outils ou renforcer votre sécurité à chaque étape." },
+];
+---
+<Layout title="Infrastructure & Cloud à Bruxelles pour PME | GVISION" description="Construisez une infrastructure IT fiable avec GVISION : VPS, VDI, Azure, serveurs, réseaux, firewall, backup et disaster recovery. Cloud, local ou hybride pour PME à Bruxelles.">
+  <Header />
+  <main>
+    <ServiceHero title="Infrastructure & Cloud" crumb="Infrastructure & Cloud" eyebrow="" lead="" ctaText="" />
+
+    <!-- Intro : titre + paragraphe -->
+    <section class="section ic-lead">
+      <div class="container ic-lead__inner reveal">
+        <h2 class="ic-lead__title">
+          Construisez une infrastructure IT<br />
+          <span class="accent">fiable, évolutive et sécurisée</span>
+        </h2>
+        <div class="ic-lead__text">
+          <p>Vous hésitez entre une <strong>infrastructure locale</strong>, une migration vers le <strong>cloud</strong> ou une approche <strong>hybride</strong> ? Chez GVISION, nous vous aidons à choisir et déployer la solution la plus adaptée à vos besoins, votre budget et vos contraintes.</p>
+          <p>De la conception à la maintenance, nous bâtissons une architecture performante, sécurisée et évolutive pour accompagner la croissance de votre PME.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFeatures
+      eyebrow="Infrastructure Cloud"
+      title={'Infrastructure <span class="accent">Cloud</span>'}
+      paragraphs={["Testez et déployez rapidement sans investir dans une infrastructure locale coûteuse. GVISION gère et maintient pour vous une infrastructure cloud performante."]}
+      ctaText="Planifier un appel"
+      items={cloud}
+    />
+
+    <ServiceFeatures
+      eyebrow="Infrastructure Locale"
+      title={'Infrastructure <span class="accent">Locale</span>'}
+      paragraphs={["Une infrastructure sur site performante, sécurisée et facile à gérer : PC, serveurs, stockage, réseau et sécurité, conçus et maintenus par nos experts."]}
+      soft={false}
+      items={local}
+    />
+
+    <ServiceFeatures
+      eyebrow="Backup & Continuité"
+      title={'Backup et <span class="accent">Continuité</span>'}
+      paragraphs={["La protection de vos données est essentielle. Nos solutions garantissent des sauvegardes automatiques, sécurisées et un plan de reprise rapide après incident."]}
+      items={backup}
+    />
+
+    <ServicePillars
+      eyebrow="Pourquoi GVISION"
+      title={'Pourquoi choisir <span class="accent">GVISION&nbsp;?</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'Méthode de <span class="accent">déploiement</span>'}
+      steps={steps}
+    />
+
+    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+
+    <!-- Bloc SEO -->
+    <section class="section ic-seo section--soft">
+      <div class="container ic-seo__inner">
+        <h2 class="ic-seo__h1">Infrastructure informatique à Bruxelles : Cloud, Local ou Hybride ?</h2>
+        <p>Le choix d'une infrastructure informatique est crucial pour la performance de votre PME. Que vous optiez pour le Cloud, une installation locale ou une approche hybride, GVISION vous aide à trouver l'équilibre parfait entre sécurité, flexibilité et budget.</p>
+
+        <h3>L'Infrastructure Cloud : flexibilité et mobilité</h3>
+        <p>Le Cloud permet de tester des applications rapidement sans investissement matériel lourd. GVISION propose des solutions de Serveur Privé Virtuel (VPS), de Bureau Virtuel (VDI) et l'intégration de Microsoft Azure : payez uniquement ce que vous consommez.</p>
+
+        <h3>L'Infrastructure Locale : contrôle et performance</h3>
+        <p>Pour certaines entreprises, garder ses données sur site reste indispensable. Nous concevons votre réseau local (LAN, Wi-Fi, SD-WAN), installons vos serveurs et stockages (SAN/NAS) et posons vos firewalls.</p>
+
+        <h3>L'approche Hybride : le meilleur des deux mondes</h3>
+        <p>Vous n'avez pas à choisir radicalement. Nous déployons des environnements hybrides où vos serveurs locaux communiquent parfaitement avec le Cloud, pour respecter vos contraintes réglementaires tout en profitant de l'agilité du numérique.</p>
+
+        <h3>Backup et continuité d'activité (DRP)</h3>
+        <p>La protection de vos données est le pilier de votre infrastructure. GVISION automatise vos sauvegardes (Backup Microsoft 365, serveurs critiques) et, en cas de sinistre, notre plan de reprise d'activité garantit la continuité de votre entreprise.</p>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .ic-lead { padding-block: clamp(48px, 7vw, 90px); }
+  .ic-lead__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .ic-lead__title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .ic-lead__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-primary); }
+  .ic-lead__text { max-width: 720px; margin-inline: auto; }
+  .ic-lead__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .ic-lead__text strong { color: var(--color-accent); }
+
+  .ic-seo__inner { max-width: 860px; }
+  .ic-seo__h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 20px; }
+  .ic-seo h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+  .ic-seo p { color: var(--color-text); margin-bottom: 14px; }
+</style>

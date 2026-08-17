@@ -1,0 +1,99 @@
+---
+const servicesCol = [
+  { label: "Modern Workplace", href: "/modern-workplace/" },
+  { label: "Cloud & Infrastructure", href: "/infrastructure-et-cloud/" },
+  { label: "Cybersécurité", href: "/cybersecurite/" },
+  { label: "Business Applications", href: "/business-applications/" },
+  { label: "Téléphonie VoIP", href: "/voip/" },
+  { label: "Infogérance", href: "/modern-workplace/infogerance/" },
+];
+const quickCol = [
+  { label: "Support", href: "/support" },
+  { label: "Contact", href: "/contacts/" },
+  { label: "À propos", href: "/coming-soon" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Prix", href: "/prix/" },
+];
+const socials = [
+  { label: "Fb.", href: "#" },
+  { label: "Lk.", href: "#" },
+  { label: "X.", href: "#" },
+  { label: "Ins.", href: "#" },
+];
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/wp-content/uploads/2025/05/GVISION-IT-4955-scaled.png" alt="GVISION" height="32" class="footer__logo" />
+      <p class="footer__tag">Votre partenaire informatique à Bruxelles.</p>
+      <ul class="footer__contact">
+        <li><span>⚲</span> Doornveld 114, 1731 Asse</li>
+        <li><span>✆</span> <a href="tel:+3223159660">+32 (2) 315 96 60</a></li>
+        <li><span>✉</span> <a href="mailto:info@gvision.be">info@gvision.be</a></li>
+      </ul>
+      <div class="footer__socials">
+        {socials.map((s) => <a href={s.href} aria-label={s.label}>{s.label}</a>)}
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Services</h4>
+      <ul>{servicesCol.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Accès rapide</h4>
+      <ul>{quickCol.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+
+    <div class="footer__col footer__newsletter">
+      <h4>Contactez-nous</h4>
+      <p>Une question ? Un projet IT ? Notre équipe vous répond rapidement.</p>
+      <a href="/contacts/" class="btn btn--accent">Prendre rendez-vous →</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>Copyright © 2026 GVISION Studio. All Rights Reserved.</p>
+      <nav class="footer__legal">
+        <a href="#">Sitemap</a><span>–</span>
+        <a href="#">Privacy Policy</a><span>–</span>
+        <a href="#">Avertissement Légal</a><span>–</span>
+        <a href="#">Politique de Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-bg-slate); color: #b9c2ca; padding-top: 70px; }
+  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 40px; padding-bottom: 56px; }
+  .footer__logo { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 18px; }
+  .footer__tag { color: #8b97a1; margin-bottom: 22px; max-width: 260px; }
+  .footer__contact { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+  .footer__contact li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+  .footer__contact span { color: var(--color-primary); }
+  .footer__contact a:hover { color: #fff; }
+  .footer__socials { display: flex; gap: 10px; }
+  .footer__socials a {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(255,255,255,0.07); font-weight: 700; font-size: 0.82rem; transition: background 0.2s, color 0.2s;
+  }
+  .footer__socials a:hover { background: var(--color-primary); color: #fff; }
+
+  .footer__col h4 { color: #fff; font-size: 1rem; margin-bottom: 18px; }
+  .footer__col ul { display: flex; flex-direction: column; gap: 11px; }
+  .footer__col ul a { font-size: 0.92rem; transition: color 0.2s; }
+  .footer__col ul a:hover { color: #fff; padding-left: 4px; }
+  .footer__newsletter p { font-size: 0.92rem; margin-bottom: 18px; color: #8b97a1; }
+
+  .footer__bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-block: 22px; }
+  .footer__bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
+  .footer__legal { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .footer__legal a:hover { color: #fff; }
+  .footer__legal span { opacity: 0.4; }
+
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } .footer__bottom-inner { flex-direction: column; align-items: flex-start; } }
+</style>

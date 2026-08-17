@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceFeatures from "../components/service/ServiceFeatures.astro";
+import ServicePillars from "../components/service/ServicePillars.astro";
+import ServiceSteps from "../components/service/ServiceSteps.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const solutions = [
+  { title: "Yeastar — Téléphonie IP & communications unifiées", text: "Une solution de téléphonie IP fiable et économique, déployée en cloud ou sur site, avec intégration Teams, messagerie unifiée et visioconférence.", href: "/yeastar/", img: "/wp-content/uploads/2025/08/Yeastar-logo.png" },
+  { title: "Microsoft Teams Phone", text: "La téléphonie intégrée directement dans Microsoft Teams : une solution tout-en-un pour vos appels, messages et réunions, dans un environnement familier.", href: "/voip/", img: "/wp-content/uploads/2025/05/Microsoft_Teams.png" },
+  { title: "3CX & Telavox — Flexibilité et mobilité", text: "Des solutions VoIP flexibles adaptées aux PME belges : vos collaborateurs restent joignables partout, sur tous leurs appareils, au bureau ou en télétravail.", href: "/voip/", img: "/wp-content/uploads/2025/05/3CX_logo.svg.png" },
+];
+
+const pillars = [
+  { title: "Expertise IT", text: "Solutions IT complètes, personnels expérimentés, qualifiés et certifiés.", img: "/wp-content/uploads/2025/05/Expert-IT.png" },
+  { title: "Service Personnalisé", text: "Approche sur mesure, adaptée à chaque client et chaque projet.", img: "/wp-content/uploads/2025/05/management.png" },
+  { title: "Réactivité Assurée", text: "Interventions rapides, support efficace et suivi régulier.", img: "/wp-content/uploads/2025/05/responsive.png" },
+  { title: "Partenaire de Confiance", text: "Accompagnement durable pour votre croissance et votre sécurité numérique.", img: "/wp-content/uploads/2025/05/trustworthiness.png" },
+];
+
+const steps = [
+  { title: "Analyse des besoins", text: "Étude de votre système de communication actuel et de vos besoins réels." },
+  { title: "Conseil et choix", text: "Recommandation de la solution VoIP idéale : Yeastar, Teams Phone, 3CX ou Telavox." },
+  { title: "Configuration", text: "Configuration sur mesure et portabilité de vos numéros existants, sans coupure." },
+  { title: "Déploiement", text: "Mise en service et formation de vos équipes pour une prise en main rapide." },
+  { title: "Support continu", text: "Maintenance, supervision et évolutions de votre solution de téléphonie." },
+];
+
+const faq = [
+  { q: "Pourquoi choisir une solution VoIP plutôt qu'une ligne classique ?", a: "La VoIP permet de passer des appels via internet, offrant plus de flexibilité, des fonctionnalités avancées (transfert d'appels, conférences, enregistrement) et des coûts beaucoup plus avantageux que la téléphonie traditionnelle." },
+  { q: "La qualité des appels est-elle aussi bonne qu'avec une ligne classique ?", a: "Oui. Avec une bonne connexion internet, la qualité des appels VoIP est égale, voire supérieure, à celle de la téléphonie classique. Nous dimensionnons correctement votre réseau pour garantir une excellente qualité de service." },
+  { q: "Combien coûte une solution VoIP ?", a: "Le coût est généralement inférieur à celui d'un abonnement téléphonique classique. Vous économisez sur les communications (appels illimités souvent inclus) et sur l'infrastructure, sans lignes physiques coûteuses à installer." },
+  { q: "Est-il possible de conserver mon numéro de téléphone actuel ?", a: "Oui. Nous organisons la portabilité de vos numéros existants vers la solution VoIP choisie, pour que votre transition soit transparente pour vos clients." },
+  { q: "La VoIP est-elle adaptée aux entreprises de toutes tailles ?", a: "Oui. Que vous soyez une TPE, une PME ou une grande entreprise, la VoIP est modulable selon vos besoins. GVISION vous propose une solution sur mesure, capable d'évoluer avec votre croissance." },
+];
+---
+<Layout title="Téléphonie VoIP en Belgique pour entreprises | GVISION" description="Modernisez votre téléphonie d'entreprise avec GVISION : solutions VoIP Yeastar, Microsoft Teams Phone, 3CX et Telavox. Déploiement, portabilité des numéros et support en Belgique.">
+  <Header />
+  <main>
+    <ServiceHero title="Téléphonie VoIP" crumb="VoIP" parent="Modern Workplace" eyebrow="" lead="" ctaText="" />
+
+    <!-- Intro -->
+    <section class="section vo-lead">
+      <div class="container vo-lead__inner reveal">
+        <h2 class="vo-lead__title">
+          Modernisez votre téléphonie<br />
+          <span class="accent">d'entreprise avec la VoIP</span>
+        </h2>
+        <div class="vo-lead__text">
+          <p>La façon de communiquer a radicalement changé : avec le télétravail et les bureaux flexibles, la téléphonie fixe traditionnelle ne suffit plus. Aujourd'hui, plus de <strong>45 % des entreprises</strong> dans le monde utilisent déjà des solutions VoIP.</p>
+          <p>Avec la VoIP, vos collaborateurs restent joignables partout, sur tous leurs appareils. GVISION vous accompagne dans la mise en place d'une solution simple à utiliser et taillée pour votre croissance.</p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFeatures
+      eyebrow="Nos solutions VoIP"
+      title={'Nos solutions de téléphonie <span class="accent">VoIP</span>'}
+      paragraphs={["Yeastar, Teams Phone, 3CX ou Telavox : nous déployons la solution VoIP la mieux adaptée à votre taille et à vos besoins, en cloud ou sur site."]}
+      ctaText="Planifier un appel"
+      items={solutions}
+    />
+
+    <ServicePillars
+      eyebrow="Pourquoi GVISION"
+      title={'Pourquoi choisir <span class="accent">GVISION&nbsp;?</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'Méthode de <span class="accent">déploiement</span>'}
+      steps={steps}
+    />
+
+    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+
+    <!-- Bloc SEO -->
+    <section class="section vo-seo section--soft">
+      <div class="container vo-seo__inner">
+        <h2 class="vo-seo__h1">Téléphonie VoIP en Belgique pour entreprises</h2>
+        <p>La téléphonie VoIP permet aux entreprises de passer des appels via internet, remplaçant les lignes fixes traditionnelles. Chez GVISION, nous déployons des solutions VoIP sur mesure — Yeastar, Teams Phone, 3CX ou Telavox — adaptées à votre taille et à vos besoins.</p>
+
+        <h3>Les avantages concrets de la VoIP</h3>
+        <p>Contrairement à la téléphonie fixe traditionnelle, la VoIP élimine les coûts d'infrastructure physique et peut réduire vos factures télécom jusqu'à 50 %. Vos collaborateurs restent joignables partout, avec des fonctionnalités avancées : transfert d'appels, conférences, messagerie unifiée.</p>
+
+        <h3>Compatibilité avec vos outils existants</h3>
+        <p>La VoIP s'intègre nativement avec vos outils métiers. GVISION connecte votre système à votre CRM, votre messagerie Microsoft 365 ou Google Workspace, et vos outils de gestion de projets, pour plus de productivité sans changer les habitudes de vos équipes.</p>
+
+        <h3>Un partenaire VoIP de confiance à Bruxelles</h3>
+        <p>Depuis plus de 20 ans, notre équipe certifiée analyse votre système de communication, vous conseille sur la meilleure solution et assure un déploiement complet : configuration, migration de vos numéros existants, formation et support continu.</p>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .vo-lead { padding-block: clamp(48px, 7vw, 90px); }
+  .vo-lead__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .vo-lead__title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .vo-lead__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-primary); }
+  .vo-lead__text { max-width: 720px; margin-inline: auto; }
+  .vo-lead__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .vo-lead__text strong { color: var(--color-accent); }
+
+  .vo-seo__inner { max-width: 860px; }
+  .vo-seo__h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 20px; }
+  .vo-seo h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+  .vo-seo p { color: var(--color-text); margin-bottom: 14px; }
+</style>

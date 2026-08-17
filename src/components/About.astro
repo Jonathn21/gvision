@@ -1,0 +1,70 @@
+---
+// À propos
+---
+<section class="section about section--soft" id="about">
+  <div class="container about__inner">
+    <div class="about__media reveal">
+      <video
+        class="about__photo"
+        src="/wp-content/uploads/2026/04/gvision-helpdesk.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="about__contact">
+        <a href="tel:+3223159660" class="about__contact-item">
+          <span class="about__contact-ic">✆</span>
+          <span>+32 (0)2 315 96 60</span>
+        </a>
+        <a href="mailto:info@gvision.be" class="about__contact-item">
+          <span class="about__contact-ic">✉</span>
+          <span>info@gvision.be</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="about__text reveal">
+      <span class="eyebrow">/ qui sommes-nous ? /</span>
+      <h2 class="section-title">Des professionnels dédiés à votre <span class="accent">réussite</span></h2>
+      <p>
+        Fondée par <strong>trois frères passionnés d'informatique</strong>, GVISION est une
+        entreprise familiale ancrée dans un savoir-faire de plus de 20 ans. Présents dans le
+        secteur depuis 2002, ils ont ouvert l'un des premiers magasins informatiques de Bruxelles,
+        avant de développer plusieurs points de vente à travers la capitale.
+      </p>
+      <p>
+        Forts de cette expérience, ils ont progressivement orienté GVISION vers le support
+        informatique professionnel pour PME, combinant proximité, réactivité et excellence technique.
+      </p>
+      <p>
+        Aujourd'hui, GVISION accompagne plus de <strong>300 clients actifs</strong> à Bruxelles,
+        avec une équipe de techniciens certifiés <strong>Microsoft, Sophos et Cisco</strong>.
+      </p>
+      <a href="/contacts/" class="btn btn--primary">CONTACTEZ-NOUS →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .about__media { position: relative; }
+  .about__photo { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow); object-fit: cover; aspect-ratio: 4 / 3; }
+  .about__contact {
+    position: absolute; bottom: -24px; right: -12px; background: #fff; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .about__contact-item { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--color-accent); font-size: 0.95rem; }
+  .about__contact-ic {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--color-primary); color: #fff; font-size: 0.95rem;
+  }
+  .about__text p { margin-bottom: 16px; color: var(--color-text); }
+  .about__text p strong { color: var(--color-accent); }
+  .about__text .btn { margin-top: 12px; }
+
+  @media (max-width: 900px) {
+    .about__inner { grid-template-columns: 1fr; gap: 48px; }
+    .about__contact { right: 12px; }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+// Alerte sécurité — 3 colonnes (photo · carte claire CCB · carte foncée), façon gvision.be
+---
+<section class="section alert-sec">
+  <div class="container alert__grid">
+    <!-- Colonne 1 : média -->
+    <div class="alert__media reveal">
+      <video src="/wp-content/uploads/2026/04/helpdesk.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <!-- Colonne 2 : carte claire -->
+    <div class="alert__quote reveal">
+      <p class="alert__stat">
+        En 2024, le Centre pour la Cybersécurité Belgique (CCB) a constaté une augmentation de
+        <span class="alert__hl">30 %</span> des cyberattaques ciblant les PME, notamment via des
+        ransomwares et des attaques par phishing.
+      </p>
+      <div class="alert__author">
+        <img src="/wp-content/uploads/2025/05/CCBE-nouveau-logo_0-e1746359911513-140x140.png" alt="Centre pour la Cybersécurité Belgique" />
+        <div>
+          <strong>Centre pour la Cybersécurité Belgique</strong>
+          <span>rapport annuel 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne 3 : carte foncée -->
+    <div class="alert__cta reveal">
+      <p>Cela montre que même les entreprises de taille moyenne sont des cibles privilégiées, ce qui rend un audit de sécurité essentiel.</p>
+      <p>Ne prenez aucun risque : sécurisez votre entreprise avec un audit gratuit.</p>
+      <a href="/contacts/" class="alert__btn">
+        <span class="alert__btn-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+        </span>
+        DEMANDEZ VOTRE AUDIT SÉCURITÉ GRATUIT
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .alert-sec { background: var(--color-bg-soft); }
+  .alert__grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 24px; align-items: stretch; }
+
+  .alert__media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .alert__media video { width: 100%; height: 100%; object-fit: cover; min-height: 300px; display: block; }
+
+  .alert__quote {
+    background: #fff; border-radius: var(--radius-lg); padding: 34px 32px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    position: relative; overflow: hidden;
+  }
+  .alert__quote::after {
+    content: ""; position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,210,191,0.55), transparent 70%); z-index: 0;
+  }
+  .alert__stat { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 500; color: var(--color-slate); line-height: 1.45; position: relative; z-index: 1; }
+  .alert__hl { color: #e0562a; font-weight: 700; }
+  .alert__author { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+  .alert__author img { width: 56px; height: 56px; object-fit: contain; flex: 0 0 auto; }
+  .alert__author strong { display: block; color: var(--color-accent); font-size: 0.98rem; }
+  .alert__author span { font-size: 0.85rem; color: var(--color-muted); }
+
+  .alert__cta {
+    background: var(--color-slate); color: #cdd6dc; border-radius: var(--radius-lg); padding: 34px 32px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px; box-shadow: var(--shadow-sm);
+  }
+  .alert__cta p { font-size: 0.95rem; }
+  .alert__btn {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; align-self: flex-start;
+    border: 1.5px solid rgba(255,255,255,0.35); color: #fff; font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.04em; padding: 12px 22px; border-radius: var(--radius-pill); transition: all 0.2s;
+  }
+  .alert__btn:hover { background: var(--color-primary); border-color: var(--color-primary); }
+  .alert__btn-ic { display: grid; place-items: center; }
+  .alert__btn-ic svg { width: 18px; height: 18px; }
+
+  @media (max-width: 960px) {
+    .alert__grid { grid-template-columns: 1fr; }
+    .alert__media video { min-height: 240px; }
+  }
+</style>

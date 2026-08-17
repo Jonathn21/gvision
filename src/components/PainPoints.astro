@@ -1,0 +1,109 @@
+---
+// « Douleurs IT » — bulles de BD éparpillées autour du titre (façon gvision.be)
+const base = "/wp-content/uploads/2025/05";
+// Positions calquées sur l'original :
+// haut-gauche rose · haut-centre violet · haut-droite orange
+// milieu-gauche gris · milieu-droite périwinkle
+// bas-gauche navy · bas-centre vert · bas-droite teal
+const bubbles = [
+  { img: `${base}/1-1.png`, cls: "b1" }, // rose
+  { img: `${base}/4.png`, cls: "b2" },   // violet — déléguer
+  { img: `${base}/2.png`, cls: "b3" },   // orange — marre de chercher
+  { img: `${base}/3.png`, cls: "b4" },   // périwinkle — cherchez prestataire
+  { img: `${base}/5.png`, cls: "b5" },   // gris — imprévus budget
+  { img: `${base}/6.png`, cls: "b6" },   // navy — infrastructure
+  { img: `${base}/7.png`, cls: "b7" },   // teal — compétences
+  { img: `${base}/8.png`, cls: "b8" },   // vert — temps fou
+];
+---
+<section class="section pains">
+  <div class="container">
+    <div class="pains__stage">
+      <!-- Lignes décoratives -->
+      <svg class="pains__lines" viewBox="0 0 1200 900" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M250 210 C120 300 120 480 200 470 C300 460 180 640 300 690" stroke="#a4abef" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        <path d="M950 220 C1090 300 1050 470 970 480 C880 490 1010 660 900 700" stroke="#f6b79c" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+
+      {
+        bubbles.map((b) => (
+          <img class={`bubble ${b.cls} reveal`} src={b.img} alt="" aria-hidden="true" loading="lazy" />
+        ))
+      }
+
+      <div class="pains__center reveal">
+        <h2 class="pains__title">Êtez-vous concernés par ces <span class="accent">douleurs IT</span> ?</h2>
+        <p class="pains__text">
+          Ne vous inquiétez pas, vous n'êtes pas seuls. GVISION accompagne aujourd'hui plus de
+          <strong>300 entreprises</strong> dans la gestion, la sécurisation et l'optimisation de
+          leur informatique au quotidien. Quel que soit votre défi, nos solutions sont conçues pour
+          vous libérer de vos soucis IT et vous concentrer sur votre activité.
+        </p>
+        <a href="/contacts/" class="pains__cta">
+          <span class="pains__cta-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          PARLEZ À UN EXPERT
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pains { overflow: hidden; }
+  .pains__stage { position: relative; min-height: 960px; }
+
+  .pains__lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  .pains__center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    max-width: 460px; text-align: center; z-index: 2;
+  }
+  .pains__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 18px; }
+  .pains__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); letter-spacing: 0; }
+  .pains__text { color: var(--color-muted); font-size: 0.98rem; margin-bottom: 28px; }
+  .pains__text strong { color: var(--color-accent); }
+
+  .pains__cta {
+    display: inline-flex; align-items: center; gap: 12px; background: #fff; color: var(--color-accent);
+    font-weight: 600; font-size: 0.92rem; letter-spacing: 0.03em; padding: 10px 30px 10px 10px;
+    border-radius: var(--radius-pill); box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .pains__cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .pains__cta-ic {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--color-primary), #a4abef); color: #fff;
+  }
+  .pains__cta-ic svg { width: 19px; height: 19px; }
+
+  .bubble { position: absolute; width: 280px; height: auto; z-index: 1; filter: drop-shadow(0 12px 26px rgba(48,64,73,0.12)); }
+  .b1 { top: 6%;  left: 3%;   width: 275px; }
+  .b2 { top: 0%;  left: 36%;  width: 300px; }
+  .b3 { top: 6%;  right: 3%;  width: 290px; }
+  .b4 { top: 42%; right: 2%;  width: 270px; }
+  .b5 { top: 40%; left: 1%;   width: 255px; }
+  .b6 { top: 70%; left: 12%;  width: 285px; }
+  .b7 { top: 70%; right: 8%;  width: 290px; }
+  .b8 { top: 84%; left: 38%;  width: 250px; }
+
+  /* Tablette : réduit l'échelle */
+  @media (max-width: 1200px) {
+    .pains__stage { min-height: 760px; }
+    .bubble { width: 215px !important; }
+    .b2 { left: 32%; } .b8 { left: 36%; }
+  }
+
+  /* Mobile : plus de scatter, grille simple sous le titre */
+  @media (max-width: 860px) {
+    .pains__lines { display: none; }
+    .pains__stage { min-height: 0 !important; display: flex; flex-direction: column; align-items: center; }
+    .pains__center {
+      position: static !important; top: auto !important; left: auto !important;
+      transform: none !important; order: -1; margin-bottom: 36px; max-width: 100%;
+    }
+    .bubble { position: static !important; top: auto !important; left: auto !important; right: auto !important; transform: none !important; width: 280px !important; max-width: 82%; margin: 0 auto 14px; }
+  }
+</style>

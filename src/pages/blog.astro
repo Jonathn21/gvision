@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const posts = [
+  { title: "RAG, SOP et Wiki d'entreprise à Bruxelles : le trio qui rend votre IA utile", img: "/wp-content/uploads/2026/07/Webinaire-IA-11-1170x720.png", tag: "Intelligence Artificielle", date: "20 juillet 2026" },
+  { title: "Ransomware : les 4 premières heures qui décident de la survie de votre PME", img: "/wp-content/uploads/2026/07/stockvault-ransomware-concept-with-hooded-hacker-on-line-security236600-1170x720.jpg", tag: "Cybersécurité", date: "16 juillet 2026" },
+  { title: "Copilot déployé mais inutilisé : les 5 erreurs qui plombent le ROI", img: "/wp-content/uploads/2026/07/Microsoft-365-Copilot-ROI-1280x853-1-1170x720.webp", tag: "Microsoft 365", date: "15 juillet 2026" },
+  { title: "Fin de Windows 10 : ce que les PME belges doivent faire", img: "/wp-content/uploads/2026/07/windows10-1170x720.jpg", tag: "Support IT", date: "9 juillet 2026" },
+  { title: "L'AI Act européen : ce qui change vraiment pour votre entreprise", img: "/wp-content/uploads/2026/07/603d0fd3-151f-4256-9dcd-b8ad78899aef-1170x720.jpeg", tag: "Conformité", date: "3 juillet 2026" },
+  { title: "Sauvegarde Microsoft 365 : pourquoi Microsoft ne protège pas vos données", img: "/wp-content/uploads/2026/07/sauvegarde-microsoft-365-1170x720.png", tag: "Microsoft 365", date: "28 juin 2026" },
+];
+const categories = ["Tous", "Support IT", "Cybersécurité", "Microsoft 365", "Intelligence Artificielle", "Conformité"];
+const [featured, ...rest] = posts;
+---
+<Layout title="Blog | GVISION" description="Le blog GVISION : actualités IT, cloud, cybersécurité, Microsoft 365 et intelligence artificielle pour les PME à Bruxelles.">
+  <Header />
+  <main>
+    <section class="bhero">
+      <div class="bhero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+      <div class="container bhero__inner reveal">
+        <nav class="crumb"><a href="/">Accueil</a><span>/</span><span>Blog</span></nav>
+        <span class="bhero__eyebrow">/ Le blog /</span>
+        <h1 class="bhero__title">Nos actualités <span class="accent">IT</span></h1>
+        <p class="bhero__lead">Conseils, analyses et bonnes pratiques sur le cloud, la cybersécurité, Microsoft 365 et l'IA pour les PME.</p>
+      </div>
+    </section>
+
+    <section class="section blogp">
+      <div class="container">
+        <div class="cats reveal">
+          {categories.map((c, i) => <button class={`cat ${i === 0 ? "cat--active" : ""}`}>{c}</button>)}
+        </div>
+
+        <a href="/blog/" class="featured reveal">
+          <div class="featured__img"><img src={featured.img} alt={featured.title} /><span class="post__tag">{featured.tag}</span></div>
+          <div class="featured__body">
+            <span class="featured__date">{featured.date}</span>
+            <h2 class="featured__title">{featured.title}</h2>
+            <p class="featured__excerpt">Découvrez comment structurer votre connaissance d'entreprise pour rendre vos outils d'IA réellement efficaces et fiables au quotidien.</p>
+            <span class="featured__more">Lire l'article →</span>
+          </div>
+        </a>
+
+        <div class="blogp__grid">
+          {
+            rest.map((p, i) => (
+              <a href="/blog/" class="post reveal" style={`transition-delay:${(i % 3) * 80}ms`}>
+                <div class="post__img"><img src={p.img} alt={p.title} loading="lazy" /><span class="post__tag">{p.tag}</span></div>
+                <div class="post__body">
+                  <span class="post__date">{p.date}</span>
+                  <h3 class="post__title">{p.title}</h3>
+                  <span class="post__more">Lire l'article →</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .bhero { position: relative; overflow: hidden; }
+  .bhero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #fdeee9, #f4f1fb 55%, #eae7fb); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
+  .b1 { width: 400px; height: 400px; background: rgba(128,136,230,0.4); top: -120px; right: 8%; }
+  .b2 { width: 340px; height: 340px; background: rgba(255,194,170,0.5); bottom: -140px; left: 4%; }
+  .bhero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: clamp(52px, 8vw, 100px); }
+  .crumb { display: flex; gap: 10px; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 20px; }
+  .crumb span:last-child { color: var(--color-accent); font-weight: 600; }
+  .bhero__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); margin-bottom: 16px; opacity: 0.85; }
+  .bhero__title { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 18px; }
+  .bhero__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
+  .bhero__lead { font-size: 1.1rem; color: var(--color-slate); max-width: 600px; }
+
+  .cats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 44px; }
+  .cat { padding: 9px 20px; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: #fff; font-weight: 600; font-size: 0.88rem; color: var(--color-slate); transition: all 0.2s; }
+  .cat:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .cat--active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+
+  .featured { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 40px; transition: transform 0.3s, box-shadow 0.3s; }
+  .featured:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .featured__img { position: relative; min-height: 320px; }
+  .featured__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .featured__body { padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+  .featured__date { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 12px; }
+  .featured__title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.25; margin-bottom: 14px; }
+  .featured__excerpt { color: var(--color-muted); margin-bottom: 18px; }
+  .featured__more { color: var(--color-primary); font-weight: 700; font-size: 0.92rem; }
+
+  .blogp__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s; }
+  .post:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .post__img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+  .post__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .post:hover .post__img img { transform: scale(1.06); }
+  .post__tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); color: var(--color-primary); font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-pill); backdrop-filter: blur(4px); }
+  .post__body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .post__date { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 10px; }
+  .post__title { font-size: 1.06rem; line-height: 1.35; flex: 1; }
+  .post__more { color: var(--color-primary); font-weight: 700; font-size: 0.86rem; margin-top: 14px; }
+
+  @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .featured__img { min-height: 220px; } .blogp__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .blogp__grid { grid-template-columns: 1fr; } }
+</style>

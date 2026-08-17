@@ -1,0 +1,44 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  paragraphs: string[];
+  ctaText?: string;
+  ctaHref?: string;
+  media?: string; // image or video src
+}
+const { eyebrow, title, paragraphs, ctaText, ctaHref = "/contacts/", media } = Astro.props;
+const isVideo = media?.endsWith(".mp4");
+---
+<section class="section intro">
+  <div class="container intro__inner">
+    <div class="intro__text reveal">
+      {eyebrow && <span class="eyebrow">/ {eyebrow} /</span>}
+      <h2 class="section-title" set:html={title}></h2>
+      {paragraphs.map((p) => <p class="intro__p">{p}</p>)}
+      {ctaText && <a href={ctaHref} class="btn btn--primary">{ctaText} →</a>}
+    </div>
+    {
+      media && (
+        <div class="intro__media reveal">
+          {isVideo ? (
+            <video src={media} autoplay muted loop playsinline></video>
+          ) : (
+            <img src={media} alt={title.replace(/<[^>]+>/g, "")} loading="lazy" />
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .intro__inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .intro__inner:has(.intro__media) .intro__text { max-width: none; }
+  .intro__inner:not(:has(.intro__media)) { grid-template-columns: 1fr; text-align: center; max-width: 780px; margin-inline: auto; }
+  .intro__inner:not(:has(.intro__media)) .intro__p { margin-inline: auto; }
+  .intro__p { color: var(--color-text); margin-bottom: 16px; max-width: 560px; }
+  .intro__text .btn { margin-top: 12px; }
+  .intro__media video, .intro__media img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow); aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 900px) { .intro__inner { grid-template-columns: 1fr; gap: 40px; } }
+</style>

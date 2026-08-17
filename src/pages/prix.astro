@@ -1,0 +1,288 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+
+const plans = [
+  {
+    name: "Essential",
+    price: "39,90",
+    tagline: "Support IT de base pour petites équipes. Assistance à distance, maintenance et monitoring 24/7.",
+    features: ["Disponibilité 8h30–17h00", "SLA : Best effort", "Support e-mail illimité", "Monitoring actif 24/7/365", "Accès à distance", "Antivirus de base"],
+    popular: false,
+  },
+  {
+    name: "Pro",
+    price: "59,90",
+    tagline: "Support avancé avec Microsoft 365, collaboration et sécurité renforcée. Idéal pour PME en croissance.",
+    features: ["Disponibilité 8h30–17h00", "SLA : réponse max 2h", "1h/mois de support téléphonique", "Microsoft 365 Business Standard", "Collaboration Teams", "Endpoint protection avancée"],
+    popular: true,
+  },
+  {
+    name: "Entreprise",
+    price: "129",
+    tagline: "Support complet avec sécurité entreprise, sauvegardes et conformité. Gestion des appareils incluse.",
+    features: ["Disponibilité 7h00–19h00", "SLA : réponse max 1h", "2h/mois tél. + 1h/mois sur site", "Microsoft 365 Business Premium", "MDR Essential", "Sauvegardes cloud"],
+    popular: false,
+  },
+  {
+    name: "Full",
+    price: "199",
+    tagline: "Support premium 24/7 avec SLA prioritaire, sécurité maximale et accompagnement stratégique dédié.",
+    features: ["Disponibilité 24/7", "SLA : réponse max 30 min", "Support téléphonique illimité", "1h/mois sur site", "MDR Advanced", "Account manager dédié", "Réunions stratégiques mensuelles"],
+    popular: false,
+  },
+];
+
+const faq = [
+  { q: "Les prix sont-ils par utilisateur ?", a: "Oui. Les prix affichés sont exprimés hors taxes (HT), par utilisateur et sur une base mensuelle. Un minimum d'utilisateurs est requis pour certains packs." },
+  { q: "Puis-je changer de formule plus tard ?", a: "Absolument. Nos formules sont évolutives : vous pouvez monter en gamme à tout moment selon la croissance de votre entreprise." },
+  { q: "Que couvre le SLA ?", a: "Le SLA définit notre délai de réponse garanti en cas d'incident. Il varie de « best effort » (Essential) à 30 minutes maximum (Full)." },
+  { q: "Proposez-vous des offres sur mesure ?", a: "Oui. Si aucune formule ne correspond exactement à vos besoins, contactez-nous pour une proposition personnalisée." },
+];
+
+const planNames = ["Essential", "Pro", "Entreprise", "Full"];
+const YES = "✓";
+const NO = "—";
+const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
+  {
+    cat: "Support",
+    rows: [
+      { label: "Disponibilité", vals: ["8h30–17h00", "8h30–17h00", "7h00–19h00", "24/7"] },
+      { label: "SLA – Temps de réponse", vals: ["Best effort", "Max 2h", "Max 1h", "Max 30 min"] },
+      { label: "Support e-mail", vals: ["Illimité", "Illimité", "Illimité", "Illimité"] },
+      { label: "Support téléphonique inclus", vals: [NO, "1h/mois", "2h/mois", "Illimité"] },
+      { label: "Support sur site inclus", vals: [NO, NO, "1h/mois", "1h/mois"] },
+      { label: "Active Monitoring", vals: ["24/7/365", "24/7/365", "24/7/365", "24/7/365"] },
+      { label: "Maintenance préventive", vals: [YES, YES, YES, YES] },
+      { label: "Gestion des correctifs", vals: [YES, YES, YES, YES] },
+      { label: "Automatisations", vals: [NO, YES, YES, YES] },
+      { label: "Accès à distance", vals: [YES, YES, YES, YES] },
+      { label: "Canaux de contact", vals: ["Portail, Chat, Téléphone", "Portail, Chat, Téléphone", "Portail, Chat, Téléphone", "Portail, Chat + Ligne spéciale"] },
+    ],
+  },
+  {
+    cat: "Productivité & Collaboration",
+    rows: [
+      { label: "Microsoft Office Suite", vals: [NO, "Business Standard", "Business Premium", "Business Premium"] },
+      { label: "SharePoint", vals: [NO, NO, "OneDrive", "OneDrive"] },
+      { label: "Email & Calendar (Exchange)", vals: [NO, YES, YES, YES] },
+      { label: "Collaboration (Teams)", vals: [NO, YES, YES, YES] },
+      { label: "VoIP – Téléphonie professionnelle", vals: ["Dès 12€", "Dès 12€", "Dès 12€", "Dès 12€"] },
+      { label: "AI (Microsoft 365 Copilot PRO)", vals: ["Dès 12€", "Dès 12€", "Dès 12€", "Dès 12€"] },
+    ],
+  },
+  {
+    cat: "Sécurité des terminaux",
+    rows: [
+      { label: "Protection des terminaux (Antivirus)", vals: ["Essential", "Advanced", "MDR Essential", "MDR Advanced"] },
+      { label: "Sécurité Web", vals: [NO, YES, YES, YES] },
+      { label: "Anti-Malware & Anti-Ransomware", vals: [NO, YES, YES, YES] },
+      { label: "Application, périphérique, contrôle web", vals: [NO, YES, YES, YES] },
+      { label: "Gestion des appareils", vals: [NO, NO, YES, YES] },
+      { label: "Data Loss Prevention (DLP)", vals: [NO, NO, YES, YES] },
+      { label: "Accès conditionnel", vals: [NO, NO, YES, YES] },
+      { label: "Chiffrement", vals: [NO, NO, YES, YES] },
+    ],
+  },
+  {
+    cat: "Sécurité Cloud",
+    rows: [
+      { label: "Multi-Factor Authentication (MFA)", vals: [NO, YES, YES, YES] },
+      { label: "MFA pour les autres applications", vals: ["Dès 5€", "Dès 5€", "Dès 5€", "Dès 5€"] },
+      { label: "Protection des e-mails", vals: [NO, NO, YES, YES] },
+      { label: "Liens et pièces jointes sécurisés", vals: [NO, NO, YES, YES] },
+      { label: "SPF & DKIM Verification", vals: [NO, NO, YES, YES] },
+      { label: "Protection DMARC", vals: [NO, NO, YES, YES] },
+      { label: "Gestionnaire de mots de passe", vals: ["Dès 5€", "Dès 5€", YES, YES] },
+    ],
+  },
+  {
+    cat: "Sauvegarde",
+    rows: [
+      { label: "PC Backup", vals: [NO, "Essential", YES, YES] },
+      { label: "Microsoft 365 Backup", vals: [NO, NO, YES, YES] },
+    ],
+  },
+  {
+    cat: "Gouvernance & Conformité (RGPD / NIS2 / ISO)",
+    rows: [
+      { label: "Documentation", vals: [NO, NO, YES, YES] },
+      { label: "Traçabilité et journalisation", vals: [NO, NO, YES, YES] },
+      { label: "Identity & Access Management (IAM)", vals: [NO, NO, YES, YES] },
+      { label: "Audits et évaluations de conformité", vals: [NO, NO, YES, YES] },
+      { label: "Plan de réponse aux incidents", vals: [NO, NO, YES, YES] },
+      { label: "Rapports de conformité", vals: [NO, NO, YES, YES] },
+    ],
+  },
+  {
+    cat: "Stratégie",
+    rows: [
+      { label: "Onboarding et offboarding des employés", vals: [NO, NO, YES, YES] },
+      { label: "Inventaire des actifs", vals: [NO, NO, YES, YES] },
+      { label: "Gestion du cycle de vie des actifs", vals: [NO, NO, YES, YES] },
+      { label: "Gestionnaire de compte dédié", vals: [NO, NO, YES, YES] },
+      { label: "Réunion stratégique mensuelle", vals: [NO, NO, YES, YES] },
+    ],
+  },
+];
+---
+<Layout title="Tarifs du support informatique | GVISION" description="Tarifs du support IT GVISION en Belgique : formules Essential, Pro, Entreprise et Full. Support à distance, Microsoft 365, monitoring 24/7 et sécurité.">
+  <Header />
+  <main>
+    <section class="phero">
+      <div class="phero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+      <div class="container phero__inner reveal">
+        <nav class="crumb"><a href="/">Accueil</a><span>/</span><span>Prix</span></nav>
+        <span class="phero__eyebrow">/ Tarifs /</span>
+        <h1 class="phero__title">Un support informatique <span class="accent">clair</span> et sans surprise</h1>
+        <p class="phero__lead">Choisissez la formule adaptée à votre équipe. Tous nos plans incluent le monitoring et un accompagnement de proximité.</p>
+      </div>
+    </section>
+
+    <section class="section plans">
+      <div class="container">
+        <div class="plans__grid">
+          {
+            plans.map((p) => (
+              <div class={`plan reveal ${p.popular ? "plan--popular" : ""}`}>
+                {p.popular && <span class="plan__badge">Le plus choisi</span>}
+                <h3 class="plan__name">{p.name}</h3>
+                <div class="plan__price"><span class="plan__amount">{p.price}€</span><span class="plan__per">/ utilisateur / mois</span></div>
+                <p class="plan__tagline">{p.tagline}</p>
+                <a href="/contacts/" class={`btn ${p.popular ? "btn--accent" : "btn--light"} plan__cta`}>CHOISIR</a>
+                <ul class="plan__features">
+                  {p.features.map((f) => (
+                    <li><span class="plan__check" aria-hidden="true">✓</span>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <p class="plans__note">*Prix hors taxes (HT), par utilisateur, sur une base mensuelle. Un minimum d'utilisateurs est requis pour certains packs.</p>
+      </div>
+    </section>
+
+    <!-- Grand tableau comparatif -->
+    <section class="section compare section--soft">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">/ Comparatif détaillé /</span>
+          <h2 class="section-title">Comparez les <span class="accent">formules</span></h2>
+          <p class="section-lead">Toutes les fonctionnalités incluses dans chaque pack, en un coup d'œil.</p>
+        </div>
+
+        <div class="compare__scroll reveal">
+          <table class="ctable">
+            <thead>
+              <tr>
+                <th class="ctable__feature">Fonctionnalités</th>
+                {planNames.map((n) => <th class={n === "Pro" ? "is-pop" : ""}>{n}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                compare.map((section) => (
+                  <>
+                    <tr class="ctable__cat">
+                      <td colspan={planNames.length + 1}>{section.cat}</td>
+                    </tr>
+                    {section.rows.map((row) => (
+                      <tr>
+                        <td class="ctable__feature">{row.label}</td>
+                        {row.vals.map((v, i) => (
+                          <td class={i === 1 ? "is-pop" : ""}>
+                            {v === YES ? (
+                              <span class="ci ci--yes" aria-label="Inclus">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                              </span>
+                            ) : v === NO ? (
+                              <span class="ci ci--no" aria-label="Non inclus">—</span>
+                            ) : (
+                              <span class="ci ci--txt">{v}</span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="compare__hint">↔ Faites défiler horizontalement pour voir toutes les formules</p>
+      </div>
+    </section>
+
+    <ServiceFaq title={'Questions <span class="accent">fréquentes</span>'} items={faq} />
+  </main>
+  <CtaBanner />
+  <Footer />
+</Layout>
+
+<style>
+  .phero { position: relative; overflow: hidden; }
+  .phero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #fdeee9, #f4f1fb 55%, #eae7fb); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
+  .b1 { width: 400px; height: 400px; background: rgba(128,136,230,0.4); top: -120px; right: 8%; }
+  .b2 { width: 340px; height: 340px; background: rgba(255,194,170,0.5); bottom: -140px; left: 4%; }
+  .phero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: clamp(52px, 8vw, 100px); }
+  .crumb { display: flex; gap: 10px; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 20px; }
+  .crumb span:last-child { color: var(--color-accent); font-weight: 600; }
+  .phero__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); margin-bottom: 16px; opacity: 0.85; }
+  .phero__title { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 18px; max-width: 760px; }
+  .phero__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
+  .phero__lead { font-size: 1.1rem; color: var(--color-slate); max-width: 600px; }
+
+  .plans__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch; }
+  .plan {
+    display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 32px 26px; box-shadow: var(--shadow-sm); position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.7s ease;
+  }
+  .plan:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .plan--popular { border-color: var(--color-primary); box-shadow: 0 20px 50px rgba(128,136,230,0.22); }
+  .plan__badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 5px 16px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .plan__name { font-size: 1.3rem; margin-bottom: 12px; }
+  .plan__price { display: flex; flex-direction: column; margin-bottom: 14px; }
+  .plan__amount { font-size: 2.3rem; font-weight: 800; color: var(--color-accent); letter-spacing: -0.03em; }
+  .plan__per { font-size: 0.82rem; color: var(--color-muted); }
+  .plan__tagline { font-size: 0.9rem; color: var(--color-muted); margin-bottom: 20px; min-height: 66px; }
+  .plan__cta { width: 100%; justify-content: center; letter-spacing: 0.05em; margin-bottom: 22px; }
+  .plan__features { display: flex; flex-direction: column; gap: 11px; margin-top: auto; }
+  .plan__features li { display: flex; gap: 10px; font-size: 0.9rem; color: var(--color-slate); align-items: flex-start; }
+  .plan__check { color: var(--color-primary); font-weight: 700; flex: 0 0 auto; }
+  .plans__note { margin-top: 30px; text-align: center; font-size: 0.85rem; color: var(--color-muted); }
+
+  /* Tableau comparatif */
+  .compare__scroll { margin-top: 50px; overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: #fff; box-shadow: var(--shadow-sm); }
+  .ctable { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 0.92rem; }
+  .ctable thead th {
+    position: sticky; top: 0; background: var(--color-slate); color: #fff; font-weight: 700;
+    padding: 16px 18px; text-align: center; font-size: 0.95rem; z-index: 2;
+  }
+  .ctable thead th.ctable__feature { text-align: left; }
+  .ctable thead th.is-pop { background: var(--color-primary); }
+  .ctable__feature { text-align: left; color: var(--color-accent); font-weight: 600; min-width: 260px; }
+  .ctable tbody td { padding: 13px 18px; text-align: center; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+  .ctable tbody tr:hover td { background: var(--color-bg-soft); }
+  .ctable__cat td {
+    background: #eef0fb; color: var(--color-primary); font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; font-size: 0.78rem; padding: 11px 18px; text-align: left;
+  }
+  td.is-pop { background: rgba(128, 136, 230, 0.06); }
+  .ctable tbody tr:hover td.is-pop { background: rgba(128, 136, 230, 0.12); }
+  .ci--yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(128,136,230,0.14); color: var(--color-primary); }
+  .ci--yes svg { width: 15px; height: 15px; }
+  .ci--no { color: var(--color-grey); font-weight: 600; }
+  .ci--txt { color: var(--color-slate); font-weight: 600; font-size: 0.86rem; }
+  .compare__hint { margin-top: 14px; text-align: center; font-size: 0.82rem; color: var(--color-muted); }
+  @media (min-width: 900px) { .compare__hint { display: none; } }
+
+  @media (max-width: 1000px) { .plans__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .plans__grid { grid-template-columns: 1fr; } .plan__tagline { min-height: 0; } }
+</style>

@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const channels = [
+  {
+    title: "Portail de support",
+    text: "Accès rapide et sécurisé à votre espace client pour suivre vos demandes.",
+    action: "Accéder au portail",
+    href: "https://support.gvision.be",
+    icon: "M4 4h16v12H4zM8 20h8M12 16v4",
+    accent: true,
+  },
+  {
+    title: "WhatsApp",
+    text: "Une question rapide ? Contactez-nous directement par message.",
+    action: "Écrire sur WhatsApp",
+    href: "https://wa.me/32495757585",
+    icon: "M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z",
+  },
+  {
+    title: "AnyDesk",
+    text: "Téléchargez AnyDesk pour permettre à un technicien de vous assister à distance.",
+    action: "Télécharger AnyDesk",
+    href: "https://anydesk.com/fr/downloads",
+    icon: "M12 3v12m0 0-4-4m4 4 4-4M5 21h14",
+  },
+  {
+    title: "TeamViewer",
+    text: "Téléchargez TeamViewer pour une prise en main à distance sécurisée.",
+    action: "Télécharger TeamViewer",
+    href: "https://www.teamviewer.com/fr/telecharger/",
+    icon: "M12 3v12m0 0-4-4m4 4 4-4M5 21h14",
+  },
+];
+---
+<Layout title="Support informatique à distance en Belgique | GVISION" description="Support informatique à distance GVISION : portail sécurisé, WhatsApp, AnyDesk, TeamViewer. Créez un ticket ou contactez notre équipe au +32 (2) 315 96 60.">
+  <Header />
+  <main>
+    <section class="shero">
+      <div class="shero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+      <div class="container shero__inner reveal">
+        <nav class="crumb"><a href="/">Accueil</a><span>/</span><span>Support</span></nav>
+        <span class="shero__eyebrow">/ Support /</span>
+        <h1 class="shero__title">Un support informatique <span class="accent">rapide & sécurisé</span></h1>
+        <p class="shero__lead">Besoin d'aide ? Choisissez le canal qui vous convient : notre équipe intervient à distance en quelques minutes.</p>
+        <a href="https://support.gvision.be" class="btn btn--primary" target="_blank" rel="noopener">Créez un ticket de support →</a>
+      </div>
+    </section>
+
+    <section class="section chans">
+      <div class="container">
+        <div class="chans__grid">
+          {
+            channels.map((c, i) => (
+              <a href={c.href} target="_blank" rel="noopener" class={`chan reveal ${c.accent ? "chan--accent" : ""}`} style={`transition-delay:${(i % 4) * 70}ms`}>
+                <span class="chan__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={c.icon} /></svg>
+                </span>
+                <h3 class="chan__title">{c.title}</h3>
+                <p class="chan__text">{c.text}</p>
+                <span class="chan__link">{c.action} <span aria-hidden="true">→</span></span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="reach reveal">
+          <div class="reach__item"><span class="reach__ic">✆</span><div><span class="reach__label">Téléphone</span><a href="tel:+3223159660">+32 (2) 315 96 60</a></div></div>
+          <div class="reach__item"><span class="reach__ic">✉</span><div><span class="reach__label">E-mail</span><a href="mailto:info@gvision.be">info@gvision.be</a></div></div>
+          <div class="reach__item"><span class="reach__ic">⚲</span><div><span class="reach__label">Adresse</span><span>Doornveld 114, 1731 Asse</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .shero { position: relative; overflow: hidden; }
+  .shero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #fdeee9, #f4f1fb 55%, #eae7fb); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
+  .b1 { width: 400px; height: 400px; background: rgba(128,136,230,0.4); top: -120px; right: 8%; }
+  .b2 { width: 340px; height: 340px; background: rgba(255,194,170,0.5); bottom: -140px; left: 4%; }
+  .shero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: clamp(52px, 8vw, 100px); }
+  .crumb { display: flex; gap: 10px; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 20px; }
+  .crumb span:last-child { color: var(--color-accent); font-weight: 600; }
+  .shero__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); margin-bottom: 16px; opacity: 0.85; }
+  .shero__title { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 18px; max-width: 760px; }
+  .shero__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
+  .shero__lead { font-size: 1.1rem; color: var(--color-slate); max-width: 600px; margin-bottom: 30px; }
+
+  .chans__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .chan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 32px 26px; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s, opacity 0.7s; }
+  .chan:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .chan--accent { background: var(--color-slate); }
+  .chan--accent .chan__title { color: #fff; }
+  .chan--accent .chan__text { color: #b9c2ca; }
+  .chan__icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--color-secondary); color: var(--color-accent); margin-bottom: 20px; }
+  .chan--accent .chan__icon { background: var(--color-primary); color: #fff; }
+  .chan__icon svg { width: 26px; height: 26px; }
+  .chan__title { font-size: 1.2rem; margin-bottom: 10px; }
+  .chan__text { color: var(--color-muted); font-size: 0.93rem; flex: 1; margin-bottom: 18px; }
+  .chan__link { color: var(--color-primary); font-weight: 700; font-size: 0.9rem; display: inline-flex; gap: 6px; }
+  .chan--accent .chan__link { color: var(--color-secondary); }
+  .chan:hover .chan__link span { transform: translateX(4px); transition: transform 0.2s; }
+
+  .reach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); }
+  .reach__item { display: flex; align-items: center; gap: 14px; }
+  .reach__ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--color-primary); color: #fff; font-size: 1.1rem; flex: 0 0 auto; }
+  .reach__label { display: block; font-size: 0.8rem; color: var(--color-muted); }
+  .reach__item a, .reach__item span span { font-weight: 700; color: var(--color-accent); }
+  .reach__item a:hover { color: var(--color-primary); }
+
+  @media (max-width: 980px) { .chans__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .reach { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .chans__grid { grid-template-columns: 1fr; } }
+</style>
