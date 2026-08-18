@@ -1,5 +1,5 @@
 ---
-export interface Item { title: string; text: string; }
+export interface Item { title: string; text: string; sub?: string; }
 export interface Props {
   eyebrow?: string;
   title: string;
@@ -19,6 +19,7 @@ const { eyebrow = "Notre méthodologie", title, steps } = Astro.props;
           <li class="step reveal" style={`transition-delay:${i * 70}ms`}>
             <span class="step__num">{String(i + 1).padStart(2, "0")}</span>
             <div class="step__body">
+              {s.sub && <span class="step__sub">{s.sub}</span>}
               <h3 class="step__title">{s.title}</h3>
               <p class="step__text">{s.text}</p>
             </div>
@@ -37,6 +38,7 @@ const { eyebrow = "Notre méthodologie", title, steps } = Astro.props;
     font-family: var(--font-accent); font-style: italic; font-weight: 600; font-size: 2rem;
     color: var(--color-primary); line-height: 1; flex: 0 0 auto; min-width: 56px;
   }
+  .step__sub { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 6px; }
   .step__title { font-size: 1.2rem; margin-bottom: 6px; }
   .step__text { color: var(--color-muted); font-size: 0.96rem; }
 </style>

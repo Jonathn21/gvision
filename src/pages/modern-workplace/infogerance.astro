@@ -2,81 +2,17 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+import ServiceHero from "../../components/service/ServiceHero.astro";
+import ServicePillars from "../../components/service/ServicePillars.astro";
+import ServiceSteps from "../../components/service/ServiceSteps.astro";
 import ServiceFaq from "../../components/service/ServiceFaq.astro";
 
-const heroBullets = [
-  "Supervision 24/7 de vos serveurs & réseaux",
-  "Support illimité, sur site ou à distance",
-  "SLA garantis & point de contact unique",
-];
-
-const dash = [
-  { name: "Serveur FILE-SRV-01", val: "OK — 99,98 %", state: "ok" },
-  { name: "Pare-feu périmétrique", val: "OK — patché", state: "ok" },
-  { name: "Espace disque BACKUP-02", val: "82 % — surveillé", state: "warn" },
-  { name: "Sauvegardes nocturnes", val: "Réussies", state: "ok" },
-  { name: "Postes de travail (42)", val: "42/42 conformes", state: "ok" },
-];
-
-const nowStats = [
-  { num: "18%", label: "croissance annuelle des services de sécurité managés — segment le plus dynamique du secteur" },
-  { num: "56%", label: "des prestataires IT utilisent déjà l'IA pour détecter les cybermenaces" },
-  { num: "-30%", label: "de pannes constatées grâce aux plateformes de supervision pilotées par IA (AIOps)" },
-  { num: "1 attaque / 39 s", label: "fréquence estimée des cyberattaques dans le monde" },
-];
-
-const compare = [
-  { cat: "1. Surveillance et Maintenance", rows: [
-    ["Surveillance 24/7 des systèmes", false, true],
-    ["Maintenance préventive régulière", false, true],
-    ["Gestion des mises à jour et patchs", false, true],
-    ["Monitoring continu du réseau et serveurs", false, true],
-    ["Optimisation des performances IT", false, true],
-    ["Détection et résolution des vulnérabilités", false, true],
-  ] },
-  { cat: "2. Support et Assistance", rows: [
-    ["Intervention uniquement en cas de problème", true, false],
-    ["Support à distance illimité", false, true],
-    ["Support sur site", true, true],
-    ["Assistance utilisateur quotidienne", false, true],
-    ["Priorisation des incidents selon SLA", false, true],
-    ["Accès à l'expertise spécialisée", true, true],
-    ["Temps de réponse garanti", false, true],
-  ] },
-  { cat: "3. Sécurité et Conformité", rows: [
-    ["Gestion antivirus et firewall", false, true],
-    ["Sauvegardes régulières et restauration", false, true],
-    ["Conformité ISO / GDPR / NIS2", false, true],
-    ["Réduction du risque de downtime", false, true],
-    ["Analyse régulière des incidents de sécurité", false, true],
-  ] },
-  { cat: "4. Gestion et Planification IT", rows: [
-    ["Gestion complète du parc IT", false, true],
-    ["Gestion des licences et abonnements", false, true],
-    ["Planification budgétaire prévisible", false, true],
-    ["Rapports réguliers et recommandations", false, true],
-    ["Stratégie IT alignée avec l'entreprise", false, true],
-    ["Flexibilité ponctuelle / dépannage", true, true],
-  ] },
-  { cat: "5. Coût et Modèle", rows: [
-    ["Paiement à l'incident", true, false],
-    ["Coût mensuel fixe / prévisible", false, true],
-    ["Possibilité d'ajuster selon besoins ponctuels", true, true],
-  ] },
-];
-
-const pIcons = {
-  monitor: "M3 5h18v11H3z M8 20h8 M12 16v4",
-  headset: "M4 13a8 8 0 0 1 16 0 M4 13v4a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2 M20 13v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2",
-  shield: "M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7z M9.5 12l1.8 1.8L15 10",
-  chart: "M4 20V10 M10 20V4 M16 20v-6 M3 20h18",
-};
-
 const pillars = [
-  { title: "Surveillance & maintenance", icon: "monitor", items: ["Supervision 24/7 des serveurs & réseaux", "Maintenance préventive & correctifs", "Détection proactive des anomalies", "Optimisation continue des performances"] },
-  { title: "Support & assistance", icon: "headset", items: ["Support à distance illimité", "Intervention sur site si nécessaire", "Priorisation des incidents par SLA", "Accès à une expertise spécialisée"] },
-  { title: "Sécurité & conformité", icon: "shield", items: ["Gestion antivirus & pare-feu", "Sauvegardes régulières & tests de restauration", "Accompagnement ISO 27001, NIS2, RGPD", "Analyse post-incident"] },
-  { title: "Pilotage & budget", icon: "chart", items: ["Gestion complète du parc IT", "Suivi des licences & abonnements", "Reporting régulier & recommandations", "Stratégie IT alignée sur vos objectifs"] },
+  { title: "Surveillance & maintenance", text: "Supervision 24/7 des serveurs & réseaux, maintenance préventive & correctifs, détection proactive des anomalies et optimisation continue des performances." },
+  { title: "Support & assistance", text: "Support à distance illimité, intervention sur site si nécessaire, priorisation des incidents par SLA et accès à une expertise spécialisée." },
+  { title: "Sécurité & conformité", text: "Gestion antivirus & pare-feu, sauvegardes régulières & tests de restauration, accompagnement ISO 27001, NIS2, RGPD et analyse post-incident." },
+  { title: "Pilotage & budget", text: "Gestion complète du parc IT, suivi des licences & abonnements, reporting régulier & recommandations et stratégie IT alignée sur vos objectifs." },
 ];
 
 const steps = [
@@ -87,374 +23,133 @@ const steps = [
   { title: "Reporting & amélioration", text: "Points réguliers, recommandations et ajustement continu de votre stratégie IT." },
 ];
 
-const metrics = [
-  { num: "310+", label: "clients accompagnés" },
-  { num: "250+", label: "serveurs supervisés" },
-  { num: "1.500+", label: "équipements gérés" },
-  { num: "20+", label: "années d'expertise" },
-];
-
 const faq = [
-  { q: "Qu'est-ce que l'infogérance IT ?", a: "L'infogérance consiste à confier la surveillance, la maintenance et le support de son infrastructure informatique à un prestataire externe, pour un forfait mensuel fixe. Contrairement au modèle break-fix où l'on paie à chaque intervention, l'infogérance est proactive : les problèmes sont détectés et souvent résolus avant même d'impacter les utilisateurs." },
+  { q: "Qu'est-ce que l'infogérance informatique ?", a: "L'infogérance consiste à confier la surveillance, la maintenance et le support de son infrastructure informatique à un prestataire externe, pour un forfait mensuel fixe. Contrairement au modèle break-fix où l'on paie à chaque intervention, l'infogérance est proactive : les problèmes sont détectés et souvent résolus avant même d'impacter les utilisateurs." },
   { q: "Quelle est la différence entre le break-fix et l'infogérance ?", a: "Le break-fix facture chaque intervention séparément, une fois le problème survenu : coût imprévisible, réactivité limitée. L'infogérance inclut la surveillance continue, la maintenance préventive et le support illimité dans un abonnement mensuel fixe, ce qui permet de prévenir la majorité des pannes." },
   { q: "Combien coûte l'infogérance pour une PME ?", a: "Le tarif dépend du nombre de postes, de serveurs et du niveau de service souhaité (heures de support, temps de réponse garanti, astreinte). GVISION établit un devis personnalisé après un audit initial de votre infrastructure, avec un forfait mensuel prévisible et sans coût caché." },
   { q: "Quels sont les délais d'intervention garantis ?", a: "Les délais dépendent du niveau de criticité de l'incident et du contrat souscrit : les incidents bloquants sont traités en priorité avec un temps de réponse garanti par SLA, communiqué et contractualisé dès la signature." },
   { q: "L'infogérance couvre-t-elle la conformité ISO, NIS2 et RGPD ?", a: "Oui. La supervision continue, la gestion des correctifs de sécurité et la documentation des interventions constituent une base essentielle pour répondre aux exigences NIS2 et RGPD. GVISION accompagne également ses clients infogérés vers une certification ISO 27001 si nécessaire." },
-  { q: "Que se passe-t-il en cas de panne critique ou de cyberattaque ?", a: "La supervision 24/7 permet de détecter la majorité des anomalies avant qu'elles ne deviennent critiques. En cas d'incident, une procédure de gestion de crise est déclenchée avec un point de contact unique, une communication régulière et un plan de reprise d'activité si nécessaire." },
-  { q: "Puis-je garder mon équipe IT interne et ajouter l'infogérance ?", a: "Oui, l'infogérance se combine très bien avec une équipe IT interne : GVISION prend en charge la supervision 24/7, les tâches répétitives et le support de premier niveau, ce qui libère votre équipe pour les projets à forte valeur ajoutée." },
-  { q: "Combien de temps prend la mise en place d'un contrat d'infogérance ?", a: "Après l'audit initial, l'onboarding complet (déploiement des outils de supervision, documentation de l'infrastructure, formation des points de contact) prend généralement 2 à 4 semaines avant un passage en supervision complète." },
+  { q: "Peut-on combiner infogérance et équipe IT interne ?", a: "Oui, l'infogérance se combine très bien avec une équipe IT interne : GVISION prend en charge la supervision 24/7, les tâches répétitives et le support de premier niveau, ce qui libère votre équipe pour les projets à forte valeur ajoutée." },
 ];
 ---
 <Layout title="Infogérance informatique à Bruxelles pour PME | GVISION" description="Externalisez la gestion de votre informatique avec GVISION : supervision 24/7, maintenance préventive, support illimité et forfait mensuel fixe. Infogérance IT pour PME à Bruxelles.">
   <Header />
   <main>
-    <!-- HERO : texte + puces + carte dashboard -->
-    <section class="ighero">
+    <ServiceHero
+      eyebrow="Modern Workplace"
+      parent="Modern Workplace"
+      crumb="Infogérance"
+      title="Externalisez la gestion de votre informatique en toute confiance"
+      lead="GVISION supervise, sécurise et maintient votre infrastructure en continu, avec un support illimité et un forfait mensuel fixe. Résultat : moins de pannes, moins de stress, un budget IT enfin prévisible."
+      ctaText="Discuter de mon projet"
+    />
+
+    <section class="section ig-intro">
+      <div class="container ig-intro__inner reveal">
+        <span class="eyebrow">/ Infogérance IT /</span>
+        <h2 class="ig-intro__title">Qu'est-ce que <span class="accent">l'infogérance IT ?</span></h2>
+        <div class="ig-intro__text">
+          <p>L'infogérance consiste à confier la surveillance, la maintenance et le support de son infrastructure informatique à un prestataire externe, pour un forfait mensuel fixe. Elle s'oppose au modèle « break-fix » où l'on paie à chaque panne : ici, la majorité des problèmes sont détectés et corrigés <strong>avant</strong> qu'ils n'impactent vos utilisateurs.</p>
+          <p>Entre la pénurie de profils IT internes, la pression réglementaire (NIS2, RGPD) et la sophistication croissante des cybermenaces, le modèle réactif atteint ses limites. La supervision proactive devient la norme, pas l'exception.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ig-compare section--soft">
       <div class="container">
-        <div class="ighero__box">
-          <div class="ighero__bg" aria-hidden="true"></div>
-          <img class="ighero__flower" id="ig-flower" src="/wp-content/uploads/2025/02/element-1.webp" alt="" aria-hidden="true" />
-          <div class="ighero__grid">
-            <div class="ighero__text reveal">
-              <span class="ighero__eyebrow">/ Infogérance IT /</span>
-              <h1 class="ighero__title">
-                Externalisez la gestion de <span class="ighero__accent">votre informatique en toute confiance</span>
-              </h1>
-              <p class="ighero__lead">GVISION supervise, sécurise et maintient votre infrastructure en continu, avec un support illimité et un forfait mensuel fixe. Résultat : moins de pannes, moins de stress, un budget IT enfin prévisible.</p>
-              <ul class="ighero__bullets">
-                {heroBullets.map((b) => (
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-              <a href="/contacts/" class="ighero__cta">
-                <span class="ighero__cta-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                </span>
-                Discuter de mon projet
-              </a>
-            </div>
-            <div class="ighero__panel reveal">
-              <div class="igdash">
-                {dash.map((d) => (
-                  <div class="igdash__row">
-                    <span class={`igdash__dot igdash__dot--${d.state}`} aria-hidden="true"></span>
-                    <span class="igdash__name">{d.name}</span>
-                    <span class="igdash__val">{d.val}</span>
-                  </div>
-                ))}
-              </div>
-              <p class="igdash__cap">Aperçu type d'un tableau de bord de supervision GVISION — anomalies détectées avant impact utilisateur.</p>
-            </div>
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">/ Deux types de support /</span>
+          <h2 class="section-title">Break-fix ou infogérance : <span class="accent">quelle différence&nbsp;?</span></h2>
+        </div>
+        <div class="ig-compare__grid">
+          <div class="ig-card reveal">
+            <span class="ig-card__tag">Break-Fix</span>
+            <h3 class="ig-card__title">On intervient quand vous en avez besoin <em>(après la panne)</em></h3>
+            <p>Le service Break-Fix s'adresse aux entreprises qui préfèrent une approche ponctuelle de leur support informatique. Nous intervenons à la demande, uniquement lorsque vous rencontrez un problème : panne, bug, matériel défaillant ou besoin de configuration spécifique. Vous ne payez que lorsqu'une intervention est nécessaire.</p>
+          </div>
+          <div class="ig-card ig-card--primary reveal">
+            <span class="ig-card__tag ig-card__tag--primary">Infogérance</span>
+            <h3 class="ig-card__title">On intervient avant que vous n'en ayez besoin <em>(avant la panne)</em></h3>
+            <p>Avec l'infogérance GVISION, vous passez à une gestion informatique moderne, continue et sans interruption. Plutôt que d'attendre qu'un problème survienne, nous surveillons votre parc en permanence, appliquons les mises à jour de sécurité, gérons les sauvegardes et intervenons dès le moindre signe d'anomalie.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Carte sombre : Qu'est-ce que l'infogérance IT ? -->
-    <section class="section igwhat">
-      <div class="container">
-        <div class="igwhat__box reveal">
-          <span class="igwhat__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7z" /><path d="M9.5 12l1.8 1.8L15 10" /></svg>
-          </span>
-          <div class="igwhat__body">
-            <h2 class="igwhat__title">Qu'est-ce que l'infogérance IT ?</h2>
-            <p>L'infogérance consiste à confier la surveillance, la maintenance et le support de son infrastructure informatique à un prestataire externe, pour un forfait mensuel fixe. Elle s'oppose au modèle « break-fix » où l'on paie à chaque panne : ici, la majorité des problèmes sont détectés et corrigés avant même d'impacter les utilisateurs, grâce à une supervision continue des serveurs, réseaux et postes de travail.</p>
-          </div>
-        </div>
+    <ServicePillars
+      eyebrow="Notre offre"
+      title={'Quatre piliers pour une <span class="accent">IT sous contrôle</span>'}
+      items={pillars}
+    />
+
+    <ServiceSteps
+      eyebrow="Notre méthodologie"
+      title={'De l\'audit initial à la supervision complète, en <span class="accent">5 étapes</span>'}
+      steps={steps}
+    />
+
+    <section class="section ig-conf section--soft">
+      <div class="container ig-conf__inner reveal">
+        <span class="ig-conf__badge">🛡️ Conformité</span>
+        <h2 class="ig-conf__title">Une infogérance pensée pour la <span class="accent">conformité</span></h2>
+        <p class="ig-conf__text">
+          Supervision continue, gestion des correctifs et documentation des interventions : votre contrat d'infogérance
+          constitue une base solide pour répondre aux exigences <strong>NIS2</strong> et <strong>RGPD</strong>, avec un
+          accompagnement <strong>ISO 27001</strong> si nécessaire.
+        </p>
       </div>
     </section>
 
-    <!-- Pourquoi maintenant + bandeau stats -->
-    <section class="section igwhy">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Pourquoi maintenant /</span>
-          <h2 class="section-title">La supervision proactive<br /><span class="accent">devient la norme, pas l'exception</span></h2>
-          <p class="igwhy__sub">Entre la pénurie de profils IT internes, la pression réglementaire (NIS2, RGPD) et la sophistication croissante des cybermenaces, le modèle réactif atteint ses limites.</p>
-        </div>
-        <div class="igband reveal">
-          {nowStats.map((s) => (
-            <div class="igband__cell">
-              <span class="igband__num">{s.num}</span>
-              <span class="igband__label">{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ServiceFaq title={'Tout savoir sur <span class="accent">l\'infogérance GVISION</span>'} items={faq} />
 
-    <!-- Tableau comparatif Break-fix vs Infogérance -->
-    <section class="section igcompare section--soft">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Deux modèles, un seul choix pertinent /</span>
-          <h2 class="section-title">Break-fix ou infogérance : <span class="accent">quelle différence concrète&nbsp;?</span></h2>
-        </div>
-        <div class="igtable__wrap reveal">
-          {compare.map((block) => (
-            <table class="igtable">
-              <thead>
-                <tr>
-                  <th class="igtable__cat">{block.cat}</th>
-                  <th class="igtable__h igtable__h--bf">Break-Fix</th>
-                  <th class="igtable__h igtable__h--ig">Infogérance</th>
-                </tr>
-              </thead>
-              <tbody>
-                {block.rows.map((r) => (
-                  <tr>
-                    <td class="igtable__feat">{r[0]}</td>
-                    <td class="igtable__c">{r[1] ? <span class="mk mk--yes">✓</span> : <span class="mk mk--no">✕</span>}</td>
-                    <td class="igtable__c">{r[2] ? <span class="mk mk--yes">✓</span> : <span class="mk mk--no">✕</span>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
-        </div>
-      </div>
-    </section>
+    <section class="section ig-seo section--soft">
+      <div class="container ig-seo__inner">
+        <h2 class="ig-seo__h1">Infogérance informatique à Bruxelles pour PME</h2>
+        <p>L'infogérance informatique à Bruxelles est un service de gestion IT externalisée qui permet aux PME de confier l'ensemble de leur infrastructure informatique à un partenaire spécialisé. Chez GVISION, nous surveillons vos systèmes en continu, prévenons les pannes et appliquons les mises à jour de sécurité, pour un forfait mensuel fixe et prévisible.</p>
 
-    <!-- Quatre piliers -->
-    <section class="section igpillars">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Ce qui est inclus /</span>
-          <h2 class="section-title">Quatre piliers pour<br /><span class="accent">une IT sous contrôle</span></h2>
-        </div>
-        <div class="igpillars__grid">
-          {pillars.map((p, i) => (
-            <div class="igpil reveal" style={`transition-delay:${(i % 4) * 80}ms`}>
-              <span class="igpil__ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={pIcons[p.icon]} /></svg>
-              </span>
-              <h3 class="igpil__title">{p.title}</h3>
-              <ul class="igpil__list">
-                {p.items.map((it) => (
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                    <span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        <h3>Surveillance et maintenance préventive</h3>
+        <p>Notre équipe surveille vos systèmes 24h/24, applique les mises à jour de sécurité et optimise les performances de votre infrastructure IT. Fini les mauvaises surprises et les interruptions imprévues qui coûtent cher à votre activité.</p>
 
-    <!-- 5 étapes -->
-    <section class="section igsteps section--soft">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Notre méthodologie /</span>
-          <h2 class="section-title">De l'audit initial à la supervision complète,<br /><span class="accent">en 5 étapes</span></h2>
-        </div>
-        <div class="igsteps__grid">
-          {steps.map((s, i) => (
-            <div class="igstep reveal" style={`transition-delay:${i * 70}ms`}>
-              <span class="igstep__num">{i + 1}</span>
-              <h3 class="igstep__title">{s.title}</h3>
-              <p class="igstep__text">{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        <h3>Sécurité et conformité RGPD et NIS2</h3>
+        <p>GVISION intègre dans son offre d'infogérance la gestion antivirus, firewall, sauvegardes régulières et conformité aux normes ISO, RGPD et NIS2. Vos données sont protégées et votre entreprise reste conforme aux obligations légales européennes.</p>
 
-    <!-- Conformité -->
-    <section class="section igconf">
-      <div class="container igconf__inner reveal">
-        <h2 class="igconf__title">Une infogérance pensée pour la <span class="accent">conformité</span></h2>
-        <p class="igconf__text">Supervision continue, gestion des correctifs et documentation des interventions : votre contrat d'infogérance constitue une base solide pour répondre aux exigences <strong>NIS2</strong> et <strong>RGPD</strong>, avec un accompagnement <strong>ISO 27001</strong> si nécessaire.</p>
-        <a href="/cybersecurite/" class="igconf__btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          Découvrir notre accompagnement conformité ISO, NIS2 &amp; RGPD
-        </a>
-      </div>
-    </section>
-
-    <!-- Trois niveaux de service + bandeau métriques -->
-    <section class="section igoffers section--soft">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Nos offres /</span>
-          <h2 class="section-title">Trois niveaux de service,<br /><span class="accent">chaque formule ajustée à votre parc</span></h2>
-          <p class="igoffers__sub">Toutes nos configurations incluent la supervision 24/7, les sauvegardes automatiques et le support technique belge. Tarification adaptée à votre usage, sur devis.</p>
-          <a href="/prix/" class="btn btn--accent igoffers__cta">Découvrez nos prix ici</a>
-        </div>
-        <div class="igband igband--metrics reveal">
-          {metrics.map((m) => (
-            <div class="igband__cell">
-              <span class="igband__num">{m.num}</span>
-              <span class="igband__label igband__label--strong">{m.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <ServiceFaq eyebrow="Questions fréquentes" title={'Tout savoir sur<br /><span class="accent">l\'infogérance GVISION</span>'} items={faq} />
-
-    <!-- CTA final -->
-    <section class="igcta">
-      <img class="igcta__flower" src="/wp-content/uploads/2025/02/element-2.webp" alt="" aria-hidden="true" />
-      <div class="container igcta__inner reveal">
-        <h2 class="igcta__title">Prêt à ne plus jamais subir <span class="accent">une panne évitable&nbsp;?</span></h2>
-        <p class="igcta__text">Nos experts réalisent un audit gratuit de votre infrastructure et vous proposent un plan d'infogérance sur mesure.</p>
-        <div class="igcta__actions">
-          <a href="/contacts/" class="igcta__btn">Prendre rendez-vous</a>
-          <a href="tel:+3223159660" class="igcta__btn">Nous appeler</a>
-        </div>
+        <h3>Un coût mensuel fixe et prévisible</h3>
+        <p>Contrairement au Break-Fix où vous payez à l'incident, l'infogérance GVISION vous offre un coût mensuel fixe et prévisible. Vous pouvez planifier votre budget IT sereinement, sans mauvaise surprise en fin de mois.</p>
       </div>
     </section>
   </main>
+  <CtaBanner />
   <Footer />
 </Layout>
 
 <style>
-  /* ---------- HERO ---------- */
-  .ighero { padding-block: clamp(16px, 2vw, 28px); }
-  .ighero__box { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
-  .ighero__bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(105deg, #fdeeea 0%, #f5f0fa 48%, #e9e6fb 100%); }
-  .ighero__flower { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(calc(-50% + var(--px,0px)), calc(-46% + var(--py,0px))); width: clamp(420px, 44vw, 680px); height: auto; opacity: 0.9; pointer-events: none; transition: transform 0.5s cubic-bezier(.2,.8,.2,1); will-change: transform; }
-  @media (prefers-reduced-motion: reduce) { .ighero__flower { transition: none; } }
-  .ighero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 4vw, 60px); align-items: center; padding: clamp(48px, 6vw, 88px) clamp(28px, 4vw, 64px); }
-  .ighero__eyebrow { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 20px; }
-  .ighero__title { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 22px; }
-  .ighero__accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: var(--color-accent); }
-  .ighero__lead { color: var(--color-slate); font-size: 1.05rem; margin-bottom: 26px; max-width: 540px; }
-  .ighero__bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 34px; }
-  .ighero__bullets li { display: flex; align-items: center; gap: 12px; }
-  .ighero__bullets li span:last-child { display: inline-flex; align-items: center; padding: 11px 22px; background: rgba(255,255,255,0.7); border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); font-weight: 600; color: var(--color-accent); font-size: 0.95rem; }
-  .ighero__bullets svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--color-primary); }
-  .ighero__cta { display: inline-flex; align-items: center; gap: 14px; background: #fff; color: var(--color-accent); font-weight: 600; padding: 12px 30px 12px 14px; border-radius: var(--radius-pill); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
-  .ighero__cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-  .ighero__cta-ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--color-primary), #a4abef); color: #fff; }
-  .ighero__cta-ic svg { width: 19px; height: 19px; }
+  .ig-intro__inner { max-width: 820px; margin-inline: auto; text-align: center; }
+  .ig-intro__title { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.14; margin: 12px 0 22px; }
+  .ig-intro__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
+  .ig-intro__text { max-width: 720px; margin-inline: auto; }
+  .ig-intro__text p { color: var(--color-muted); margin-bottom: 16px; }
+  .ig-intro__text strong { color: var(--color-accent); }
 
-  .ighero__panel { }
-  .igdash { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 6px; }
-  .igdash__row { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 12px; padding: 15px 22px; border-bottom: 1px solid var(--color-border); }
-  .igdash__row:last-child { border-bottom: none; }
-  .igdash__dot { width: 10px; height: 10px; border-radius: 50%; }
-  .igdash__dot--ok { background: #22b07d; }
-  .igdash__dot--warn { background: #f0a12e; }
-  .igdash__name { font-weight: 600; color: var(--color-accent); font-size: 0.95rem; }
-  .igdash__val { color: var(--color-muted); font-size: 0.88rem; white-space: nowrap; }
-  .igdash__cap { margin-top: 16px; font-size: 0.82rem; color: var(--color-slate); opacity: 0.85; max-width: 380px; }
+  .ig-compare__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 48px; }
+  .ig-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 34px 32px; box-shadow: var(--shadow-sm); }
+  .ig-card--primary { border-color: var(--color-primary); box-shadow: 0 18px 50px -24px var(--color-primary); }
+  .ig-card__tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-slate); background: var(--color-bg-soft); padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+  .ig-card__tag--primary { color: #fff; background: var(--color-primary); }
+  .ig-card__title { font-size: 1.28rem; line-height: 1.3; margin-bottom: 14px; }
+  .ig-card__title em { font-style: italic; color: var(--color-muted); font-weight: 500; }
+  .ig-card p { color: var(--color-muted); }
 
-  /* ---------- QU'EST-CE QUE ---------- */
-  .igwhat { padding-top: clamp(28px, 4vw, 48px); }
-  .igwhat__box { display: flex; gap: 26px; align-items: flex-start; background: var(--color-slate); color: #fff; border-radius: var(--radius-lg); padding: clamp(30px, 4vw, 46px) clamp(28px, 4vw, 52px); }
-  .igwhat__ic { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: var(--color-secondary); color: var(--color-accent); }
-  .igwhat__ic svg { width: 26px; height: 26px; }
-  .igwhat__title { color: #fff; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 12px; }
-  .igwhat__body p { color: rgba(255,255,255,0.82); line-height: 1.7; }
+  .ig-conf__inner { max-width: 820px; margin-inline: auto; text-align: center; }
+  .ig-conf__badge { display: inline-block; background: #fff; box-shadow: var(--shadow-sm); padding: 8px 18px; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; color: var(--color-slate); margin-bottom: 22px; }
+  .ig-conf__title { font-size: clamp(1.7rem, 3.2vw, 2.6rem); margin-bottom: 18px; }
+  .ig-conf__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
+  .ig-conf__text { color: var(--color-slate); font-size: 1.08rem; }
+  .ig-conf__text strong { color: var(--color-accent); }
 
-  /* ---------- POURQUOI MAINTENANT + BANDS ---------- */
-  .igwhy__sub, .igoffers__sub { max-width: 720px; margin: 18px auto 0; color: var(--color-muted); }
-  .igband { margin-top: 46px; background: var(--color-slate); border-radius: var(--radius-lg); padding: clamp(30px, 4vw, 46px) clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .igband__cell { text-align: center; padding: 0 10px; }
-  .igband__cell + .igband__cell { border-left: 1px solid rgba(255,255,255,0.14); }
-  .igband__num { display: block; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; color: var(--color-secondary); margin-bottom: 10px; }
-  .igband__label { display: block; font-size: 0.86rem; color: rgba(255,255,255,0.78); line-height: 1.5; }
-  .igband__label--strong { font-size: 0.98rem; color: #fff; }
+  .ig-seo__inner { max-width: 860px; }
+  .ig-seo__h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 20px; }
+  .ig-seo h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+  .ig-seo p { color: var(--color-text); margin-bottom: 14px; }
 
-  /* ---------- TABLEAU ---------- */
-  .igtable__wrap { margin-top: 48px; display: flex; flex-direction: column; gap: 34px; overflow-x: auto; }
-  .igtable { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
-  .igtable__cat { text-align: left; background: var(--color-slate); color: #fff; font-size: 0.98rem; font-weight: 700; padding: 15px 22px; }
-  .igtable__h { width: 190px; padding: 15px 12px; font-size: 0.9rem; font-weight: 700; color: #fff; text-align: center; }
-  .igtable__h--bf { background: #8f96ea; }
-  .igtable__h--ig { background: var(--color-secondary); color: var(--color-accent); }
-  .igtable__feat { padding: 13px 22px; font-size: 0.92rem; color: var(--color-accent); font-weight: 500; border-bottom: 1px solid var(--color-border); }
-  .igtable__c { text-align: center; border-bottom: 1px solid var(--color-border); }
-  .igtable tbody tr:last-child .igtable__feat, .igtable tbody tr:last-child .igtable__c { border-bottom: none; }
-  .mk { font-size: 1.05rem; font-weight: 700; }
-  .mk--yes { color: #22b07d; }
-  .mk--no { color: #e0574f; }
-
-  /* ---------- PILIERS ---------- */
-  .igpillars__grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .igpil { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 30px 26px; box-shadow: var(--shadow-sm); transition: transform .3s, box-shadow .3s, opacity .7s; }
-  .igpil:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .igpil__ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--color-secondary); color: var(--color-accent); margin-bottom: 18px; }
-  .igpil__ic svg { width: 26px; height: 26px; }
-  .igpil__title { font-size: 1.12rem; margin-bottom: 16px; }
-  .igpil__list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-  .igpil__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--color-muted); }
-  .igpil__list svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 3px; color: var(--color-primary); }
-
-  /* ---------- ÉTAPES ---------- */
-  .igsteps__grid { margin-top: 48px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
-  .igstep { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 26px 22px; box-shadow: var(--shadow-sm); }
-  .igstep__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), #a4abef); color: #fff; font-weight: 700; font-size: 0.95rem; margin-bottom: 16px; }
-  .igstep__title { font-size: 1.02rem; margin-bottom: 8px; }
-  .igstep__text { font-size: 0.88rem; color: var(--color-muted); line-height: 1.5; }
-
-  /* ---------- CONFORMITÉ ---------- */
-  .igconf__inner { max-width: 820px; margin-inline: auto; text-align: center; }
-  .igconf__title { font-size: clamp(1.7rem, 3.2vw, 2.6rem); margin-bottom: 18px; }
-  .igconf__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
-  .igconf__text { color: var(--color-slate); font-size: 1.06rem; margin-bottom: 28px; }
-  .igconf__text strong { color: var(--color-accent); }
-  .igconf__btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.9rem; color: var(--color-accent); border: 1.5px solid transparent; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(120deg, var(--color-primary), var(--color-secondary)) border-box; transition: transform .2s, box-shadow .2s, color .2s; }
-  .igconf__btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--color-primary); }
-  .igconf__btn svg { width: 18px; height: 18px; }
-
-  /* ---------- OFFRES ---------- */
-  .igoffers__cta { margin-top: 26px; }
-
-  /* ---------- CTA FINAL ---------- */
-  .igcta { position: relative; overflow: hidden; padding-block: clamp(70px, 11vw, 150px); }
-  .igcta__flower { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(500px, 60vw, 900px); height: auto; opacity: 0.9; z-index: 0; pointer-events: none; }
-  .igcta__inner { position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .igcta__title { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
-  .igcta__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: 0; color: #f0a07a; }
-  .igcta__text { font-size: 1.1rem; color: var(--color-slate); margin-bottom: 34px; max-width: 620px; }
-  .igcta__actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .igcta__btn { padding: 15px 36px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent); border: 1.5px solid transparent; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(120deg, var(--color-primary), var(--color-secondary)) border-box; transition: transform .2s, box-shadow .2s; }
-  .igcta__btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--color-primary); }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 980px) {
-    .ighero__grid { grid-template-columns: 1fr; }
-    .ighero__panel { order: 2; }
-    .igpillars__grid { grid-template-columns: repeat(2, 1fr); }
-    .igsteps__grid { grid-template-columns: repeat(2, 1fr); }
-    .igband { grid-template-columns: repeat(2, 1fr); gap: 30px 20px; }
-    .igband__cell:nth-child(odd) { border-left: none; }
-    .igband__cell:nth-child(3), .igband__cell:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 22px; }
-  }
-  @media (max-width: 620px) {
-    .igwhat__box { flex-direction: column; gap: 18px; }
-    .igpillars__grid, .igsteps__grid { grid-template-columns: 1fr; }
-    .igband { grid-template-columns: 1fr; }
-    .igband__cell { border-left: none !important; }
-    .igband__cell + .igband__cell { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 22px; }
-  }
+  @media (max-width: 860px) { .ig-compare__grid { grid-template-columns: 1fr; } }
 </style>
-
-<script>
-  const flower = document.getElementById("ig-flower");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (flower && !reduce) {
-    const box = flower.closest(".ighero__box") as HTMLElement | null;
-    const factor = 0.05;
-    box?.addEventListener("mousemove", (e) => {
-      const ev = e as MouseEvent;
-      const r = box.getBoundingClientRect();
-      flower.style.setProperty("--px", `${(ev.clientX - (r.left + r.width / 2)) * factor}px`);
-      flower.style.setProperty("--py", `${(ev.clientY - (r.top + r.height / 2)) * factor}px`);
-    });
-    box?.addEventListener("mouseleave", () => {
-      flower.style.setProperty("--px", "0px");
-      flower.style.setProperty("--py", "0px");
-    });
-  }
-</script>

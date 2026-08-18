@@ -1,0 +1,26 @@
+---
+// Section contact « Appelez-nous », façon gvision.be (pages services)
+---
+<section class="ccall">
+  <img class="ccall__flower" src="/wp-content/uploads/2025/02/element-2.webp" alt="" aria-hidden="true" />
+  <div class="container ccall__inner reveal">
+    <span class="eyebrow">/ Restons en contact /</span>
+    <h2 class="ccall__title">Appelez-nous</h2>
+    <a href="tel:+3223159660" class="ccall__phone">02 315 96 60</a>
+    <p class="ccall__sub">ou Prenez Rendez-vous</p>
+    <a href="/contacts/" class="ccall__btn">Prendre rendez-vous</a>
+  </div>
+</section>
+
+<style>
+  .ccall { position: relative; overflow: hidden; padding-block: clamp(70px, 11vw, 150px); }
+  .ccall__flower { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(500px, 60vw, 900px); opacity: 0.9; z-index: 0; pointer-events: none; }
+  .ccall__inner { position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .ccall__inner .eyebrow { color: var(--color-primary); }
+  .ccall__title { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; margin: 12px 0 4px; }
+  .ccall__phone { font-family: var(--font-accent); font-style: italic; font-weight: 600; font-size: clamp(2.2rem, 4.6vw, 3.6rem); color: var(--color-accent); margin-bottom: 4px; }
+  .ccall__phone:hover { color: var(--color-primary); }
+  .ccall__sub { font-size: clamp(1.3rem, 2.4vw, 1.9rem); color: var(--color-slate); margin-bottom: 30px; }
+  .ccall__btn { display: inline-flex; padding: 15px 36px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent); border: 1.5px solid transparent; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(120deg, var(--color-primary), var(--color-secondary)) border-box; transition: transform .2s, box-shadow .2s; }
+  .ccall__btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--color-primary); }
+</style>

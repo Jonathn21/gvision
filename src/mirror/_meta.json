@@ -1,0 +1,30 @@
+{
+ "modern-workplace": {
+  "bodyClass": "wp-singular page-template-default page page-id-3735 page-parent wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-3735 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "infrastructure-et-cloud": {
+  "bodyClass": "wp-singular page-template-default page page-id-4137 page-parent wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-4137 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "cybersecurite": {
+  "bodyClass": "wp-singular page-template-default page page-id-4230 page-parent wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-4230 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "business-applications": {
+  "bodyClass": "wp-singular page-template-default page page-id-4262 page-parent wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-4262 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "ia": {
+  "bodyClass": "wp-singular page-template-default page page-id-10307 wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-10307 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "voip": {
+  "bodyClass": "wp-singular page-template-default page page-id-4283 page-parent page-child parent-pageid-3735 wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-4283 tribe-theme-mindy",
+  "lang": "fr-BE"
+ },
+ "infogerance": {
+  "bodyClass": "wp-singular page-template-default page page-id-4312 page-child parent-pageid-3735 wp-theme-mindy eio-default tribe-no-js tec-no-tickets-on-recurring tec-no-rsvp-on-recurring translatepress-fr_BE wgl-style-input elementor-default elementor-kit-8 elementor-page elementor-page-4312 tribe-theme-mindy",
+  "lang": "fr-BE"
+ }
+}

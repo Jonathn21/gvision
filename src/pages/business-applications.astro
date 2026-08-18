@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CtaBanner from "../components/CtaBanner.astro";
+import ContactCall from "../components/service/ContactCall.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
 import ServiceFeatures from "../components/service/ServiceFeatures.astro";
 import ServicePillars from "../components/service/ServicePillars.astro";
@@ -24,11 +24,11 @@ const pillars = [
 ];
 
 const steps = [
-  { title: "Analyse des besoins", text: "Compréhension de vos processus métiers, de vos contraintes et de vos objectifs." },
-  { title: "Conseil et choix", text: "Recommandation de la solution la plus adaptée : Odoo, Akead, Restobar ou Microsoft." },
-  { title: "Développement", text: "Développement et personnalisation des modules selon vos processus spécifiques." },
-  { title: "Déploiement", text: "Déploiement et migration de vos données, de façon progressive et sécurisée." },
-  { title: "Support continu", text: "Maintenance, résolution d'incidents, mises à jour et nouvelles fonctionnalités." },
+  { sub: "Comprendre vos besoins", title: "Analyse des besoins", text: "Compréhension de vos processus métiers, de vos contraintes et de vos objectifs." },
+  { sub: "Choisir la bonne solution", title: "Conseil et choix", text: "Recommandation de la solution la plus adaptée : Odoo, Akead, Restobar ou Microsoft." },
+  { sub: "Construire sur mesure", title: "Développement", text: "Développement et personnalisation des modules selon vos processus spécifiques." },
+  { sub: "Garantir un lancement réussi", title: "Déploiement", text: "Déploiement et migration de vos données, de façon progressive et sécurisée." },
+  { sub: "Rester à vos côtés", title: "Support continu", text: "Maintenance, résolution d'incidents, mises à jour et nouvelles fonctionnalités." },
 ];
 
 const faq = [
@@ -99,7 +99,7 @@ const faq = [
       </div>
     </section>
   </main>
-  <CtaBanner />
+  <ContactCall />
   <Footer />
 </Layout>
 

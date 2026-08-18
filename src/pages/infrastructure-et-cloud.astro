@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CtaBanner from "../components/CtaBanner.astro";
+import ContactCall from "../components/service/ContactCall.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
 import ServiceFeatures from "../components/service/ServiceFeatures.astro";
 import ServicePillars from "../components/service/ServicePillars.astro";
@@ -36,11 +36,11 @@ const pillars = [
 ];
 
 const steps = [
-  { title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos besoins existants." },
-  { title: "Conception", text: "Conception de l'architecture (cloud, locale ou hybride) adaptée à vos objectifs." },
-  { title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
-  { title: "Sécurisation", text: "Firewalls, VPN/ZTNA, sauvegardes et monitoring pour protéger votre infrastructure." },
-  { title: "Support continu", text: "Maintenance, supervision 24/7 et évolutions pour une IT toujours performante." },
+  { sub: "Comprendre votre environnement", title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos besoins existants." },
+  { sub: "Concevoir l'architecture", title: "Conception", text: "Conception de l'architecture (cloud, locale ou hybride) adaptée à vos objectifs." },
+  { sub: "Garantir un lancement réussi", title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
+  { sub: "Protéger votre infrastructure", title: "Sécurisation", text: "Firewalls, VPN/ZTNA, sauvegardes et monitoring pour protéger votre infrastructure." },
+  { sub: "Rester à vos côtés", title: "Support continu", text: "Maintenance, supervision 24/7 et évolutions pour une IT toujours performante." },
 ];
 
 const faq = [
@@ -127,7 +127,7 @@ const faq = [
       </div>
     </section>
   </main>
-  <CtaBanner />
+  <ContactCall />
   <Footer />
 </Layout>
 

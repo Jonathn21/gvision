@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import ServiceFaq from "../components/service/ServiceFaq.astro";
 
 const plans = [
   {
@@ -36,25 +35,23 @@ const plans = [
   },
 ];
 
-const faq = [
-  { q: "Les prix sont-ils par utilisateur ?", a: "Oui. Les prix affichés sont exprimés hors taxes (HT), par utilisateur et sur une base mensuelle. Un minimum d'utilisateurs est requis pour certains packs." },
-  { q: "Puis-je changer de formule plus tard ?", a: "Absolument. Nos formules sont évolutives : vous pouvez monter en gamme à tout moment selon la croissance de votre entreprise." },
-  { q: "Que couvre le SLA ?", a: "Le SLA définit notre délai de réponse garanti en cas d'incident. Il varie de « best effort » (Essential) à 30 minutes maximum (Full)." },
-  { q: "Proposez-vous des offres sur mesure ?", a: "Oui. Si aucune formule ne correspond exactement à vos besoins, contactez-nous pour une proposition personnalisée." },
-];
-
 const planNames = ["Essential", "Pro", "Entreprise", "Full"];
 const YES = "✓";
 const NO = "—";
 const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
   {
-    cat: "Support",
+    cat: "Prix",
     rows: [
       { label: "Disponibilité", vals: ["8h30–17h00", "8h30–17h00", "7h00–19h00", "24/7"] },
       { label: "SLA – Temps de réponse", vals: ["Best effort", "Max 2h", "Max 1h", "Max 30 min"] },
       { label: "Support e-mail", vals: ["Illimité", "Illimité", "Illimité", "Illimité"] },
       { label: "Support téléphonique inclus", vals: [NO, "1h/mois", "2h/mois", "Illimité"] },
       { label: "Support sur site inclus", vals: [NO, NO, "1h/mois", "1h/mois"] },
+    ],
+  },
+  {
+    cat: "Support",
+    rows: [
       { label: "Active Monitoring", vals: ["24/7/365", "24/7/365", "24/7/365", "24/7/365"] },
       { label: "Maintenance préventive", vals: [YES, YES, YES, YES] },
       { label: "Gestion des correctifs", vals: [YES, YES, YES, YES] },
@@ -67,19 +64,20 @@ const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
     cat: "Productivité & Collaboration",
     rows: [
       { label: "Microsoft Office Suite", vals: [NO, "Business Standard", "Business Premium", "Business Premium"] },
-      { label: "SharePoint", vals: [NO, NO, "OneDrive", "OneDrive"] },
+      { label: "SharePoint", vals: [NO, YES, YES, YES] },
+      { label: "OneDrive", vals: [NO, YES, YES, YES] },
       { label: "Email & Calendar (Exchange)", vals: [NO, YES, YES, YES] },
       { label: "Collaboration (Teams)", vals: [NO, YES, YES, YES] },
-      { label: "VoIP – Téléphonie professionnelle", vals: ["Dès 12€", "Dès 12€", "Dès 12€", "Dès 12€"] },
-      { label: "AI (Microsoft 365 Copilot PRO)", vals: ["Dès 12€", "Dès 12€", "Dès 12€", "Dès 12€"] },
+      { label: "VoIP – Téléphonie professionnelle", vals: ["À partir de 12 €", "À partir de 12 €", "À partir de 12 €", YES] },
+      { label: "AI (Microsoft 365 Copilot PRO)", vals: ["À partir de 12 €", "À partir de 12 €", "À partir de 12 €", "À partir de 12 €"] },
     ],
   },
   {
     cat: "Sécurité des terminaux",
     rows: [
       { label: "Protection des terminaux (Antivirus)", vals: ["Essential", "Advanced", "MDR Essential", "MDR Advanced"] },
-      { label: "Sécurité Web", vals: [NO, YES, YES, YES] },
-      { label: "Anti-Malware & Anti-Ransomware", vals: [NO, YES, YES, YES] },
+      { label: "Sécurité Web", vals: [YES, YES, YES, YES] },
+      { label: "Anti-Malware & Anti-Ransomware", vals: [YES, YES, YES, YES] },
       { label: "Application, périphérique, contrôle web", vals: [NO, YES, YES, YES] },
       { label: "Gestion des appareils", vals: [NO, NO, YES, YES] },
       { label: "Data Loss Prevention (DLP)", vals: [NO, NO, YES, YES] },
@@ -91,12 +89,12 @@ const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
     cat: "Sécurité Cloud",
     rows: [
       { label: "Multi-Factor Authentication (MFA)", vals: [NO, YES, YES, YES] },
-      { label: "MFA pour les autres applications", vals: ["Dès 5€", "Dès 5€", "Dès 5€", "Dès 5€"] },
+      { label: "Authentification multifacteur pour les autres applications", vals: ["À partir de 5 €", "À partir de 5 €", "À partir de 5 €", YES] },
       { label: "Protection des e-mails", vals: [NO, NO, YES, YES] },
       { label: "Liens et pièces jointes sécurisés", vals: [NO, NO, YES, YES] },
-      { label: "SPF & DKIM Verification", vals: [NO, NO, YES, YES] },
+      { label: "SPF & DKIM Verification", vals: [NO, YES, YES, YES] },
       { label: "Protection DMARC", vals: [NO, NO, YES, YES] },
-      { label: "Gestionnaire de mots de passe", vals: ["Dès 5€", "Dès 5€", YES, YES] },
+      { label: "Gestionnaire de mots de passe", vals: ["À partir de 5 €", "À partir de 5 €", YES, YES] },
     ],
   },
   {
@@ -132,69 +130,83 @@ const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
 <Layout title="Tarifs du support informatique | GVISION" description="Tarifs du support IT GVISION en Belgique : formules Essential, Pro, Entreprise et Full. Support à distance, Microsoft 365, monitoring 24/7 et sécurité.">
   <Header />
   <main>
+    <!-- Héro + cartes tarifaires -->
     <section class="phero">
-      <div class="phero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-      <div class="container phero__inner reveal">
-        <nav class="crumb"><a href="/">Accueil</a><span>/</span><span>Prix</span></nav>
-        <span class="phero__eyebrow">/ Tarifs /</span>
-        <h1 class="phero__title">Un support informatique <span class="accent">clair</span> et sans surprise</h1>
-        <p class="phero__lead">Choisissez la formule adaptée à votre équipe. Tous nos plans incluent le monitoring et un accompagnement de proximité.</p>
-      </div>
-    </section>
-
-    <section class="section plans">
       <div class="container">
-        <div class="plans__grid">
-          {
-            plans.map((p) => (
-              <div class={`plan reveal ${p.popular ? "plan--popular" : ""}`}>
-                {p.popular && <span class="plan__badge">Le plus choisi</span>}
-                <h3 class="plan__name">{p.name}</h3>
-                <div class="plan__price"><span class="plan__amount">{p.price}€</span><span class="plan__per">/ utilisateur / mois</span></div>
-                <p class="plan__tagline">{p.tagline}</p>
-                <a href="/contacts/" class={`btn ${p.popular ? "btn--accent" : "btn--light"} plan__cta`}>CHOISIR</a>
-                <ul class="plan__features">
-                  {p.features.map((f) => (
-                    <li><span class="plan__check" aria-hidden="true">✓</span>{f}</li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+        <div class="phero__box">
+          <div class="phero__bg" aria-hidden="true"></div>
+          <div class="phero__inner reveal">
+            <span class="eyebrow">/ Plans tarifaires /</span>
+            <h1 class="phero__title">Des tarifs de support informatique <span class="accent">adaptés à votre organisation</span></h1>
+          </div>
+          <div class="plans__grid">
+            {
+              plans.map((p) => (
+                <div class={`plan reveal ${p.popular ? "plan--popular" : ""}`}>
+                  {p.popular && <span class="plan__badge">Le plus choisi</span>}
+                  <h3 class="plan__name">{p.name}</h3>
+                  <div class="plan__price"><span class="plan__amount">{p.price}€</span><span class="plan__per">/ utilisateur / mois</span></div>
+                  <p class="plan__tagline">{p.tagline}</p>
+                  <a href="/contacts/" class={`btn ${p.popular ? "btn--accent" : "btn--light"} plan__cta`}>CHOISIR</a>
+                  <ul class="plan__features">
+                    {p.features.map((f) => (
+                      <li><span class="plan__check" aria-hidden="true">✓</span>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+          <div class="plans__notes reveal">
+            <p>*Les prix affichés sont exprimés hors taxes (HT), par utilisateur, sur une base mensuelle (Par Mois).</p>
+            <p>*Un minimum d'utilisateur est requis pour certains packs.</p>
+          </div>
         </div>
-        <p class="plans__note">*Prix hors taxes (HT), par utilisateur, sur une base mensuelle. Un minimum d'utilisateurs est requis pour certains packs.</p>
       </div>
     </section>
 
-    <!-- Grand tableau comparatif -->
-    <section class="section compare section--soft">
+    <!-- Comparaison des plans -->
+    <section class="section compare">
       <div class="container">
         <div class="section-head section-head--center reveal">
-          <span class="eyebrow">/ Comparatif détaillé /</span>
-          <h2 class="section-title">Comparez les <span class="accent">formules</span></h2>
-          <p class="section-lead">Toutes les fonctionnalités incluses dans chaque pack, en un coup d'œil.</p>
+          <h2 class="section-title">Comparaison des plans</h2>
+          <p class="section-lead">Comparez et choisissez le plan qui vous convient le mieux.</p>
         </div>
 
         <div class="compare__scroll reveal">
-          <table class="ctable">
+          <table class="ctable" id="ctable">
             <thead>
               <tr>
-                <th class="ctable__feature">Fonctionnalités</th>
-                {planNames.map((n) => <th class={n === "Pro" ? "is-pop" : ""}>{n}</th>)}
+                <th class="ctable__feature">
+                  <button type="button" class="ctable__all" id="toggle-all">Tout réduire</button>
+                </th>
+                {planNames.map((n) => (
+                  <th>
+                    <span class="ctable__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                    </span>
+                    <span class="ctable__plan">{n}</span>
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {
-                compare.map((section) => (
+                compare.map((section, si) => (
                   <>
-                    <tr class="ctable__cat">
-                      <td colspan={planNames.length + 1}>{section.cat}</td>
+                    <tr class="ctable__cat" data-cat={si}>
+                      <td colspan={planNames.length + 1}>
+                        <button type="button" class="cat-toggle" data-toggle={si} aria-expanded="true">
+                          <span class="cat-toggle__ic" aria-hidden="true"></span>
+                          <span class="cat-toggle__label">{section.cat}</span>
+                        </button>
+                      </td>
                     </tr>
                     {section.rows.map((row) => (
-                      <tr>
+                      <tr class="ctable__row" data-row={si}>
                         <td class="ctable__feature">{row.label}</td>
-                        {row.vals.map((v, i) => (
-                          <td class={i === 1 ? "is-pop" : ""}>
+                        {row.vals.map((v) => (
+                          <td>
                             {v === YES ? (
                               <span class="ci ci--yes" aria-label="Inclus">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
@@ -217,28 +229,23 @@ const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
         <p class="compare__hint">↔ Faites défiler horizontalement pour voir toutes les formules</p>
       </div>
     </section>
-
-    <ServiceFaq title={'Questions <span class="accent">fréquentes</span>'} items={faq} />
   </main>
   <CtaBanner />
   <Footer />
 </Layout>
 
 <style>
-  .phero { position: relative; overflow: hidden; }
-  .phero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #fdeee9, #f4f1fb 55%, #eae7fb); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
-  .b1 { width: 400px; height: 400px; background: rgba(128,136,230,0.4); top: -120px; right: 8%; }
-  .b2 { width: 340px; height: 340px; background: rgba(255,194,170,0.5); bottom: -140px; left: 4%; }
-  .phero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; padding-block: clamp(52px, 8vw, 100px); }
-  .crumb { display: flex; gap: 10px; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 20px; }
-  .crumb span:last-child { color: var(--color-accent); font-weight: 600; }
-  .phero__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); margin-bottom: 16px; opacity: 0.85; }
-  .phero__title { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 18px; max-width: 760px; }
-  .phero__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-primary); }
-  .phero__lead { font-size: 1.1rem; color: var(--color-slate); max-width: 600px; }
+  /* Héro */
+  .phero { padding-block: clamp(16px, 2vw, 28px); }
+  .phero__box { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: clamp(44px, 5vw, 80px) clamp(28px, 4vw, 60px); }
+  .phero__bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(120deg, #fdeee9, #f4f1fb 55%, #eae7fb); }
+  .phero__inner { position: relative; z-index: 1; max-width: 900px; }
+  .phero__inner .eyebrow { color: var(--color-primary); }
+  .phero__title { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; margin-top: 12px; }
+  .phero__title .accent { font-family: var(--font-accent); font-style: italic; font-weight: 500; color: var(--color-accent); }
 
-  .plans__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch; }
+  /* Cartes */
+  .plans__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: clamp(36px, 4vw, 56px); align-items: stretch; }
   .plan {
     display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border);
     border-radius: var(--radius-lg); padding: 32px 26px; box-shadow: var(--shadow-sm); position: relative;
@@ -256,33 +263,72 @@ const compare: { cat: string; rows: { label: string; vals: string[] }[] }[] = [
   .plan__features { display: flex; flex-direction: column; gap: 11px; margin-top: auto; }
   .plan__features li { display: flex; gap: 10px; font-size: 0.9rem; color: var(--color-slate); align-items: flex-start; }
   .plan__check { color: var(--color-primary); font-weight: 700; flex: 0 0 auto; }
-  .plans__note { margin-top: 30px; text-align: center; font-size: 0.85rem; color: var(--color-muted); }
+  .plans__notes { position: relative; z-index: 1; margin-top: 28px; padding-left: 14px; border-left: 2px solid var(--color-border); }
+  .plans__notes p { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 4px; }
 
   /* Tableau comparatif */
-  .compare__scroll { margin-top: 50px; overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: #fff; box-shadow: var(--shadow-sm); }
-  .ctable { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 0.92rem; }
-  .ctable thead th {
-    position: sticky; top: 0; background: var(--color-slate); color: #fff; font-weight: 700;
-    padding: 16px 18px; text-align: center; font-size: 0.95rem; z-index: 2;
-  }
-  .ctable thead th.ctable__feature { text-align: left; }
-  .ctable thead th.is-pop { background: var(--color-primary); }
-  .ctable__feature { text-align: left; color: var(--color-accent); font-weight: 600; min-width: 260px; }
+  .section-lead { max-width: 620px; margin: 14px auto 0; color: var(--color-muted); }
+  .compare__scroll { margin-top: 44px; overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: #fff; box-shadow: var(--shadow-sm); }
+  .ctable { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 0.92rem; }
+  .ctable thead th { background: #fff; padding: 18px 18px; text-align: center; border-bottom: 1px solid var(--color-border); }
+  .ctable__all { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-pill); padding: 8px 18px; font-size: 0.82rem; font-weight: 600; color: var(--color-slate); cursor: pointer; transition: border-color .2s, color .2s; }
+  .ctable__all:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .ctable__check { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #22b07d; color: #fff; margin-bottom: 6px; }
+  .ctable__check svg { width: 15px; height: 15px; }
+  .ctable__plan { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); }
+  .ctable__feature { text-align: left; color: var(--color-accent); font-weight: 500; min-width: 280px; }
   .ctable tbody td { padding: 13px 18px; text-align: center; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
-  .ctable tbody tr:hover td { background: var(--color-bg-soft); }
-  .ctable__cat td {
-    background: #eef0fb; color: var(--color-primary); font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.06em; font-size: 0.78rem; padding: 11px 18px; text-align: left;
-  }
-  td.is-pop { background: rgba(128, 136, 230, 0.06); }
-  .ctable tbody tr:hover td.is-pop { background: rgba(128, 136, 230, 0.12); }
-  .ci--yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(128,136,230,0.14); color: var(--color-primary); }
-  .ci--yes svg { width: 15px; height: 15px; }
-  .ci--no { color: var(--color-grey); font-weight: 600; }
-  .ci--txt { color: var(--color-slate); font-weight: 600; font-size: 0.86rem; }
+  .ctable__cat td { background: #eef0fb; padding: 0; text-align: left; }
+  .cat-toggle { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: none; cursor: pointer; padding: 12px 18px; color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; text-align: left; }
+  .cat-toggle__ic { position: relative; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary); }
+  .cat-toggle__ic::before, .cat-toggle__ic::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 2px; }
+  .cat-toggle__ic::before { width: 10px; height: 2px; }
+  .cat-toggle__ic::after { width: 2px; height: 10px; }
+  .ctable__cat:not(.is-collapsed) .cat-toggle__ic::after { display: none; }
+  .ctable__row { transition: opacity .15s ease; }
+  .ci--yes { display: inline-grid; place-items: center; width: 24px; height: 24px; color: #22b07d; }
+  .ci--yes svg { width: 17px; height: 17px; }
+  .ci--no { color: var(--color-muted); font-weight: 600; }
+  .ci--txt { color: var(--color-primary); font-weight: 500; font-size: 0.86rem; }
   .compare__hint { margin-top: 14px; text-align: center; font-size: 0.82rem; color: var(--color-muted); }
   @media (min-width: 900px) { .compare__hint { display: none; } }
 
   @media (max-width: 1000px) { .plans__grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .plans__grid { grid-template-columns: 1fr; } .plan__tagline { min-height: 0; } }
 </style>
+
+<script>
+  const table = document.getElementById("ctable");
+  if (table) {
+    const cats = Array.from(table.querySelectorAll<HTMLElement>(".ctable__cat"));
+    const allBtn = document.getElementById("toggle-all");
+
+    const setCat = (i: string, collapsed: boolean) => {
+      const cat = table.querySelector<HTMLElement>(`.ctable__cat[data-cat="${i}"]`);
+      cat?.classList.toggle("is-collapsed", collapsed);
+      cat?.querySelector(".cat-toggle")?.setAttribute("aria-expanded", String(!collapsed));
+      table.querySelectorAll<HTMLElement>(`.ctable__row[data-row="${i}"]`).forEach((r) => {
+        r.style.display = collapsed ? "none" : "";
+      });
+    };
+
+    const anyOpen = () => cats.some((c) => !c.classList.contains("is-collapsed"));
+    const syncAllBtn = () => {
+      if (allBtn) allBtn.textContent = anyOpen() ? "Tout réduire" : "Tout développer";
+    };
+
+    cats.forEach((cat) => {
+      cat.querySelector(".cat-toggle")?.addEventListener("click", () => {
+        const i = cat.dataset.cat!;
+        setCat(i, !cat.classList.contains("is-collapsed"));
+        syncAllBtn();
+      });
+    });
+
+    allBtn?.addEventListener("click", () => {
+      const collapse = anyOpen();
+      cats.forEach((c) => setCat(c.dataset.cat!, collapse));
+      syncAllBtn();
+    });
+  }
+</script>

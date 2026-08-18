@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CtaBanner from "../components/CtaBanner.astro";
+import ContactCall from "../components/service/ContactCall.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
 import ServiceFeatures from "../components/service/ServiceFeatures.astro";
 import ServicePillars from "../components/service/ServicePillars.astro";
@@ -30,11 +30,11 @@ const pillars = [
 ];
 
 const steps = [
-  { title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos usages existants." },
-  { title: "Conception", text: "Conception d'une solution sur mesure adaptée à vos objectifs." },
-  { title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
-  { title: "Formation", text: "Formation de vos utilisateurs aux nouveaux outils et aux bonnes pratiques de sécurité." },
-  { title: "Support continu", text: "Maintenance, monitoring et mises à jour pour une IT toujours performante." },
+  { sub: "Comprendre votre environnement", title: "Analyse et audit", text: "Diagnostic complet de votre infrastructure et de vos usages existants." },
+  { sub: "Bâtir un environnement adapté", title: "Conception", text: "Conception d'une solution sur mesure adaptée à vos objectifs." },
+  { sub: "Garantir un lancement réussi", title: "Déploiement", text: "Mise en œuvre technique, progressive et sécurisée, sans interruption." },
+  { sub: "Assurer l'adoption des outils", title: "Formation", text: "Formation de vos utilisateurs aux nouveaux outils et aux bonnes pratiques de sécurité." },
+  { sub: "Rester à vos côtés", title: "Support continu", text: "Maintenance, monitoring et mises à jour pour une IT toujours performante." },
 ];
 
 const faq = [
@@ -111,7 +111,7 @@ const faq = [
       </div>
     </section>
   </main>
-  <CtaBanner />
+  <ContactCall />
   <Footer />
 </Layout>
 

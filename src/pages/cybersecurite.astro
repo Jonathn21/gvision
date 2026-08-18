@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CtaBanner from "../components/CtaBanner.astro";
+import ContactCall from "../components/service/ContactCall.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
 import ServiceFeatures from "../components/service/ServiceFeatures.astro";
 import ServicePillars from "../components/service/ServicePillars.astro";
@@ -33,11 +33,11 @@ const pillars = [
 ];
 
 const steps = [
-  { title: "Analyse et audit", text: "Diagnostic complet de votre exposition aux risques et de vos vulnérabilités." },
-  { title: "Conception", text: "Conception d'une stratégie de sécurité sur mesure adaptée à vos enjeux." },
-  { title: "Déploiement", text: "Mise en œuvre technique des protections, progressive et sans interruption." },
-  { title: "Formation", text: "Sensibilisation de vos équipes aux bonnes pratiques et aux cybermenaces." },
-  { title: "Support continu", text: "Surveillance 24/7 (SOC), maintenance et réponse rapide aux incidents." },
+  { sub: "Comprendre votre environnement", title: "Analyse et audit", text: "Nous commençons par un audit complet de votre environnement IT pour identifier vos vulnérabilités, cartographier vos actifs critiques et évaluer votre niveau de maturité face aux menaces." },
+  { sub: "Bâtir un environnement adapté", title: "Conception", text: "Sur base de l'audit, nous concevons une stratégie adaptée à votre entreprise : choix des solutions techniques, définition des priorités, établissement des politiques de sécurité et plan de mise en conformité (NIS2, GDPR…)." },
+  { sub: "Garantir un lancement réussi", title: "Déploiement", text: "Nous installons et configurons les outils de cybersécurité : protection des endpoints (XDR/MDR), firewalls nouvelle génération, VPN, MFA, solutions de sauvegarde sécurisée et monitoring 24/7." },
+  { sub: "Assurer l'adoption des outils", title: "Formation", text: "Parce que l'humain est souvent le maillon faible, nous sensibilisons et formons vos équipes aux bonnes pratiques de cybersécurité pour réduire les risques liés aux erreurs humaines." },
+  { sub: "Rester à vos côtés", title: "Support continu", text: "Après déploiement, nous assurons la surveillance en continu, la maintenance proactive et l'amélioration continue de votre posture de sécurité grâce à notre service SOC 24/7 et nos audits réguliers." },
 ];
 
 const faq = [
@@ -99,9 +99,9 @@ const faq = [
       steps={steps}
     />
 
-    <ServiceFaq title={'Questions <span class="accent">populaires</span>'} items={faq} />
+    <ServiceFaq title={'Questions<br /><span class="accent">Populaires</span>'} items={faq} />
   </main>
-  <CtaBanner />
+  <ContactCall />
   <Footer />
 </Layout>
 
